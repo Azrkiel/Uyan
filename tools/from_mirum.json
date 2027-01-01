@@ -10,9 +10,40 @@
   "vendor.mirum_kernel.structural": "uyan.beams.structural",
   "vendor.mirum_kernel": "uyan.beams",
   "mirum_terminal.circuits": "uyan.circuits",
-  "hypothesis_profiles": "tests.hypothesis_profiles"
+  "hypothesis_profiles": "tests.hypothesis_profiles",
+  "engines": "uyan.engines",
+  "backend.engines": "uyan.engines"
  },
- "places": [],
+ "places": [
+  [
+   "backend/engines/",
+   "src/uyan/engines/"
+  ],
+  [
+   "backend/tests/test_engines_",
+   "tests/engines/test_"
+  ],
+  [
+   "python -m engines.",
+   "python -m uyan.engines."
+  ],
+  [
+   "` in `backend`",
+   "`"
+  ],
+  [
+   "`` in ``backend``",
+   "``"
+  ],
+  [
+   "`mirum engine`",
+   "`uyan test`"
+  ],
+  [
+   "mirum_terminal/tests/test_engines.py",
+   "tests/engines/test_bench.py"
+  ]
+ ],
  "copies": [
   {
    "from": "backend/vendor/mirum_kernel",
@@ -120,6 +151,120 @@
    "to": "docs",
    "files": [
     "circuits.md"
+   ]
+  },
+  {
+   "from": "backend/engines",
+   "to": "src/uyan/engines",
+   "files": [
+    "car.py",
+    "control.py",
+    "cycle.py",
+    "deliver.py",
+    "dyno.py",
+    "engine.py",
+    "evolve.py",
+    "flame.py",
+    "friction.py",
+    "fuel.py",
+    "gas.py",
+    "heat.py",
+    "layout.py",
+    "life.py",
+    "motion.py",
+    "oil.py",
+    "parts.py",
+    "prove.py",
+    "published.py",
+    "scene.py",
+    "section.py",
+    "shake.py",
+    "stir.py",
+    "twist.py",
+    "warp.py",
+    "waves.py",
+    "__init__.py",
+    "engine.html",
+    "gas_table.json",
+    "checked.json",
+    "checked_life.json"
+   ]
+  },
+  {
+   "from": "backend/engines/tools",
+   "to": "src/uyan/engines/tools",
+   "files": [
+    "__init__.py",
+    "burned_gas.py",
+    "openfoam.py",
+    "throw.py"
+   ]
+  },
+  {
+   "from": "backend/tests",
+   "to": "tests/engines",
+   "files": [
+    [
+     "test_engines_heat.py",
+     "test_heat.py"
+    ],
+    [
+     "test_engines_life.py",
+     "test_life.py"
+    ],
+    [
+     "test_engines_oil.py",
+     "test_oil.py"
+    ],
+    [
+     "test_engines_shake.py",
+     "test_shake.py"
+    ],
+    [
+     "test_engines_simulator.py",
+     "test_simulator.py"
+    ],
+    [
+     "test_engines_stir.py",
+     "test_stir.py"
+    ],
+    [
+     "test_engines_supply.py",
+     "test_supply.py"
+    ],
+    [
+     "test_engines_twist.py",
+     "test_twist.py"
+    ],
+    [
+     "test_engines_warp.py",
+     "test_warp.py"
+    ],
+    [
+     "test_engines_search.py",
+     "test_finalist.py"
+    ]
+   ]
+  },
+  {
+   "from": "docs/engines",
+   "to": "docs/engines",
+   "files": [
+    "airflow.md",
+    "bending.md",
+    "checked.md",
+    "heat.md",
+    "life.md",
+    "oil.md",
+    "sources.md",
+    "vibration.md"
+   ]
+  },
+  {
+   "from": "examples/engines",
+   "to": "examples/engines",
+   "files": [
+    "evolved/engine.json"
    ]
   }
  ],
@@ -408,6 +553,62 @@
     [
      "Mirum",
      "Uyan"
+    ]
+   ]
+  },
+  "src/uyan/engines/__init__.py": {
+   "why": "Engines are not designed here.",
+   "swap": [
+    [
+     "Car engines that Mirum designs by itself: what an engine does (cycle, friction, strength, weight), the search, and its solids.",
+     "Car engines: what one does (cycle, friction, strength, heat, weight), and what a finished one has to stand."
+    ]
+   ]
+  },
+  "src/uyan/engines/deliver.py": {
+   "why": "Names the command of Uyan.",
+   "swap": [
+    [
+     "'the ignition circuit, for mirum circuit'",
+     "'the ignition circuit, for uyan test'"
+    ]
+   ]
+  },
+  "src/uyan/engines/control.py": {
+   "why": "Names the module of Uyan.",
+   "all": [
+    [
+     "mirum circuit",
+     "uyan test"
+    ]
+   ],
+   "swap": [
+    [
+     "Mirum's circuit engine (``mirum_terminal.circuits.engine.Engine.run``)",
+     "the circuit engine (``uyan.circuits.engine.Engine.run``)"
+    ]
+   ]
+  },
+  "tests/engines/test_finalist.py": {
+   "why": "How engines grow and how their solids are drawn is tested in Mirum.",
+   "drop": [
+    "test_every_idea_and_every_child_of_it_can_be_built",
+    "test_a_search_betters_random_engines_and_ends_with_the_slow_method",
+    "test_the_same_seed_grows_the_same_engine",
+    "test_a_mixed_herd_keeps_no_idea_twice",
+    "test_the_moving_parts_are_whole_and_pass_each_other",
+    "test_the_rule_for_room_is_what_the_solids_show",
+    "Here",
+    "BRIEF"
+   ],
+   "swap": [
+    [
+     "\"\"\"How engines grow, what a finalist has to stand, and what is saved of it: scene, page and solids.\"\"\"",
+     "\"\"\"What a finished engine has to stand, and what is saved of it: scene and page.\"\"\""
+    ],
+    [
+     "from uyan.engines import engine, evolve, prove, scene, search, waves",
+     "from uyan.engines import engine, evolve, prove, scene"
     ]
    ]
   }

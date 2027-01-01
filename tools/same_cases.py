@@ -62,3 +62,50 @@ def amplifier(get):
 @case('circuits:the counter with digital parts')
 def counter(get):
     return _circuit(get, 'counter.cir', ['.tran 50n 100u'])
+
+
+# ------------------------------------------------------------------ engines
+
+NUMBERS = dict(bore=.092, stroke=.080, rod_ratio=1.8, ratio=10.0, speed=21.0, valve_share=.74, valve_split=.55, lift_in=.31, lift_ex=.33, open_in=250, open_ex=250, mid_in=108, mid_ex=112, length_in=.15, pipe_in=.95, length_ex=.35, pipe_ex=1.0, flare=1.15, phi=1.12, pressure=2.2)
+
+
+def _proved(get, data: dict, **ask):
+    """Everything that a finished engine is asked, with every number behind it."""
+    engine, prove = get('engines.engine'), get('engines.prove')
+    v, q, turbo, fuel = engine.read(data)
+    return prove.prove(v, q, turbo, engine.Brief(fuel=data['fuel'], goal='all', **ask), fuel)
+
+
+def _middling(get, layout: dict, turbo: bool, fuel: str) -> dict:
+    """An engine whose open numbers all lie a little under the middle of what they may be."""
+    import numpy as np
+    engine, q = get('engines.engine'), get('engines.layout').Layout(**layout)
+    brief = engine.Brief(power=1.0, most=9e9, fuel=fuel)
+    return engine.record(engine.decode(np.full((1, len(engine.OPEN[q.kind])), 0.45), q, brief, turbo), 0, q, turbo, brief, ('petrol', 'e85').index(fuel))
+
+
+@case('engines:the star of 12 that Mirum grew')
+def star(get):
+    import json
+    return _proved(get, json.loads((EXAMPLES / 'engines/evolved/engine.json').read_text(encoding='utf-8')))
+
+
+@case('engines:a turbocharged twin')
+def twin(get):
+    return _proved(get, {'layout': {'spokes': 2, 'rows': 1, 'shafts': 1, 'gap': 90, 'kind': 'crank'}, 'turbo': True, 'fuel': 'petrol', 'grade': 'supercar', 'numbers': NUMBERS})
+
+
+@case('engines:a racing V8 without a turbocharger, on E85')
+def v8(get):
+    return _proved(get, _middling(get, {'spokes': 2, 'rows': 4, 'gap': 90}, False, 'e85'), duty='race')
+
+
+@case('engines:three cylinders with opposed pistons')
+def opposed(get):
+    return _proved(get, _middling(get, {'spokes': 1, 'rows': 3, 'shafts': 2, 'kind': 'opposed'}, True, 'petrol'))
+
+
+@case('engines:a real one, Honda, beside what is published')
+def honda(get):
+    published = get('engines.published')
+    return published.compare(published.ENGINES[0], rounds=3, many=12, pipes=None)

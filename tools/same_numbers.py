@@ -73,7 +73,7 @@ def compared(mirum: str, case: str) -> tuple[str, list, int]:
     env = {**os.environ, 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1', 'PYTHONHASHSEED': '0', 'PYTHONDONTWRITEBYTECODE': '1'}
     ends = []
     for side in ('mirum', 'uyan'):
-        done = subprocess.run([sys.executable, '-I', __file__, '--child', side, mirum, case], capture_output=True, text=True, encoding='utf-8', env=env)
+        done = subprocess.run([sys.executable, '-P', __file__, '--child', side, mirum, case], capture_output=True, text=True, encoding='utf-8', env=env)
         if done.returncode:
             return case, [f'{side} stopped: {done.stderr.strip()[-1500:]}'], 0
         ends.append(dict(leaves(json.loads(done.stdout.strip().splitlines()[-1]))))
