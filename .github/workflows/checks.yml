@@ -42,11 +42,28 @@ jobs:
         run: |
           uv run --no-sync python -c "from uyan.circuits import engine; open('engine.wasm', 'wb').write(engine.find(print))"
           echo "UYAN_CIRCUIT_ENGINE=$PWD/engine.wasm" >> "$GITHUB_ENV"
-      - name: Fetch XFOIL, for the tests of an aerofoil
-        if: matrix.os == 'ubuntu-latest'
-        run: sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends xfoil
       - name: Test
         run: uv run --no-sync python -m pytest -q --tb=short --durations=10 -p no:cacheprovider $(find tests -name 'test_*.py' | sort | awk 'NR % 3 == ${{ matrix.part }} - 1')
+
+  air:
+    name: With the real XFOIL and AVL
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install --break-system-packages uv==0.11.32
+          uv venv --python 3.12
+          uv pip install -e ".[test]"
+      - name: Build both from their pinned sources
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends gfortran cmake libx11-dev
+          python3 tools/native/build.py --directory "$RUNNER_TEMP/native" || { tail -50 "$RUNNER_TEMP/native/build.log"; exit 1; }
+          echo "UYAN_XFOIL_BIN=$RUNNER_TEMP/native/Xfoil/bin/xfoil" >> "$GITHUB_ENV"
+          echo "UYAN_AVL_BIN=$RUNNER_TEMP/native/avl-build/src/avl" >> "$GITHUB_ENV"
+      - run: uv run --no-sync python -m pytest -q --tb=short -rs -p no:cacheprovider tests/air
 
   mirum:
     name: The same as Mirum

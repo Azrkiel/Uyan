@@ -11,7 +11,7 @@ uyan test my-body.json
 | `airfoil` | XFOIL at every angle that you ask for | [XFOIL](https://web.mit.edu/drela/Public/web/xfoil/) |
 | `wing` | The lifting line for lift and the drag that it costs; the standard atmosphere, FAR 23 turns and gusts, and a spar of two caps and webs for strength | AVL if you have it, as a second opinion |
 
-XFOIL is looked for on the PATH, in `UYAN_XFOIL_BIN` and with `--xfoil`; [AVL](https://web.mit.edu/drela/Public/web/avl/) on the PATH, in `UYAN_AVL_BIN` and with `--avl`. On Debian and Ubuntu `apt install xfoil` is enough.
+XFOIL is looked for on the PATH, in `UYAN_XFOIL_BIN` and with `--xfoil`; [AVL](https://web.mit.edu/drela/Public/web/avl/) on the PATH, in `UYAN_AVL_BIN` and with `--avl`. On Linux `python tools/native/build.py --directory FOLDER` builds both from their pinned sources, without a screen. Ubuntu's own `xfoil` package is no good here: it stops with a floating point error.
 
 ## The files
 
