@@ -33,7 +33,7 @@ No glider from here was ever flown and compared. Nothing that passes is ready to
 
 ## `layout`
 
-`family` is `tailless_swept`, `canard` or `tandem`, with its `parameters`. It looks for the angle at which the aircraft balances with its controls in the middle, with a vortex lattice on two meshes, and then moves each control by 2 degrees.
+`family` is `tailless_swept`, `canard` or `tandem`, with its `parameters`. It looks for the angle at which the aircraft balances with its controls in the middle, with a vortex lattice on two meshes, and then moves each control by 2 degrees. The meshes are the finest that the method takes, 6 and 9 pieces along each part of a wing and across it. They have to agree within half a degree, 5 % in speed and 2 % in static margin. On coarser ones the swept wing came out a degree apart.
 
 There is no friction in it. So it says nothing of glide, of letting go of the air or of the body, and not whether the controls are strong enough. `src/uyan/aircraft/glider/families/physics` can work those out once somebody has the data: section data for every control angle, the body, the joints, the servos and hinges, and measured weights. Until then it answers "not supported" and never puts a zero in its place. In Mirum no layout of this kind has passed.
 

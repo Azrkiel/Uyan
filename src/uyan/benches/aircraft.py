@@ -210,6 +210,7 @@ def reference_gliders(say):
 
 # ------------------------------------------------------------------ a layout of its own kind
 
+MESHES = {'coarse_resolution': 6, 'fine_resolution': 9}  # the finest that it takes: on 3 and 6 the answers for a swept wing lie a degree apart
 LAYOUTS = {'tailless_swept': 'Swept wing without a tail', 'canard': 'Small wing in front', 'tandem': 'Two wings in a row'}
 STATES = {'untrimmable': 'there is no angle at which it balances', 'ambiguous_equilibrium': 'it balances at more than one angle', 'nonpositive_lift': 'where it balances, it does not lift', 'speed_outside_envelope': 'it would have to fly at a speed that it is not made for',
           'static_stability_rejected': 'its static margin is outside its limits', 'equilibrium_residual_rejected': 'its balance was not found closely enough', 'inviscid_equilibrium': 'it balances'}
@@ -240,7 +241,7 @@ def layout(design: dict, folder, say) -> Report:
         raise DesignError(str(exc)) from None
     record, weight = families.archive(it), family_screening_properties(it)
     say('Looking for the angle at which it balances, on a coarse and a fine mesh')
-    found = diagnostics.diagnose(record, {'altitude_m': d.altitude_m})
+    found = diagnostics.diagnose(record, {'altitude_m': d.altitude_m, **MESHES})
     low, high = families.BUILDERS[d.family].STATIC_MARGIN
     fine = found['mesh_levels'][-1]
     flies = 'static_margin' in fine and fine['static_margin'] is not None
@@ -252,7 +253,7 @@ def layout(design: dict, folder, say) -> Report:
         checks += [{'name': 'It rights itself when its nose goes up or down', 'passed': low <= fine['static_margin'] <= high, 'says': f'static margin {fine["static_margin"]:.1%}, from {low:.0%} to {high:.0%}'},
                    {'name': 'A finer mesh says the same', 'passed': found['state'] == 'diagnostic_equilibrium', 'says': '' if 'mesh_changes' not in found else f'{found["mesh_changes"]["alpha_deg"]:.2f} degrees, {found["mesh_changes"]["relative_speed"]:.1%} in speed and {found["mesh_changes"]["static_margin"]:.1%} in margin apart'}]
         say('Moving each control a little')
-        answers = control_response.sweep(record, {'altitude_m': d.altitude_m, 'alpha_deg': min(15.0, max(-10.0, fine['alpha_deg'])), 'speed_m_s': fine['speed_m_s']})
+        answers = control_response.sweep(record, {'altitude_m': d.altitude_m, 'alpha_deg': min(15.0, max(-10.0, fine['alpha_deg'])), 'speed_m_s': fine['speed_m_s'], **MESHES})
         for control in answers['mesh_levels'][-1]['channels']:
             per = [v * math.radians(1) for v in control['central_derivative_per_rad']['moment_geometry_nm']]
             way, much = ('pitch', per[1]) if control['symmetric'] else ('roll', per[0])
