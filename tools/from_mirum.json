@@ -452,6 +452,20 @@
     "sources.md",
     "wind.md"
    ]
+  },
+  {
+   "from": "scripts/cem",
+   "to": "tools/native",
+   "files": [
+    [
+     "build_native_aero.py",
+     "build.py"
+    ],
+    [
+     "native/xfoil-headless.patch",
+     "xfoil-headless.patch"
+    ]
+   ]
   }
  ],
  "changes": {
@@ -1180,6 +1194,23 @@
     [
      "Mirum's own finite elements",
      "Uyan's own finite elements"
+    ]
+   ]
+  },
+  "tools/native/build.py": {
+   "why": "Lies beside its patch, and names the variables of Uyan.",
+   "swap": [
+    [
+     "scripts/cem/build_native_aero.py",
+     "tools/native/build.py"
+    ],
+    [
+     "parent/'native/xfoil-headless.patch'",
+     "parent/'xfoil-headless.patch'"
+    ],
+    [
+     "print(f'MIRUM_{name.upper()}_BIN={path}')",
+     "print(f'UYAN_{name.upper()}_BIN={path}')"
     ]
    ]
   }

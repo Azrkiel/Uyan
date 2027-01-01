@@ -1,7 +1,7 @@
 """A body, an aerofoil and a wing as a person gives them: what is found, what is refused, and what it agrees with."""
 import json
 import math
-import shutil
+import os
 from pathlib import Path
 
 import numpy as np
@@ -65,10 +65,10 @@ def test_an_outline_may_go_round_either_way_and_start_anywhere_on_paper():
         air.outline(there[40:] + there[:40])
 
 
-@pytest.mark.skipif(not shutil.which('xfoil'), reason='needs XFOIL')
+@pytest.mark.skipif(not os.environ.get('UYAN_XFOIL_BIN'), reason='needs XFOIL')
 def test_the_real_xfoil_finds_the_same_by_code_and_by_outline():
     asked = {**air.FOIL, 'from_deg': -2, 'to_deg': 8, 'step_deg': 1}
-    a, b = (air.airfoil({**asked, **shape}, None, quiet, xfoil='xfoil').data for shape in ({}, {'naca': None, 'points': section('2412')}))
+    a, b = (air.airfoil({**asked, **shape}, None, quiet).data for shape in ({}, {'naca': None, 'points': section('2412')}))
     assert a['alpha'] == b['alpha'] and b['Cl'] == pytest.approx(a['Cl'], abs=0.02) and b['Cd'] == pytest.approx(a['Cd'], rel=0.05)
 
 
@@ -113,6 +113,14 @@ def test_a_thin_spar_a_slow_flight_and_another_engine():
     slow = air.wing({**air.WING, 'speed_ms': 20.0}, None, quiet)
     assert not slow.checks[0]['passed']
     assert '0.451' in facts(air.wing(air.WING, None, quiet, avl=AVL))['AVL, for comparison']
+
+
+@pytest.mark.skipif(not os.environ.get('UYAN_AVL_BIN'), reason='needs AVL')
+def test_the_real_avl_and_the_lifting_line_agree_on_a_straight_wing():
+    ribs = [{**r, 'x_m': 0.25 * (1.7881 - r['chord_m'])} for r in air.WING['ribs']]  # its quarter line is straight, as the lifting line takes it
+    data = air.wing({**air.WING, 'ribs': ribs, 'speed_ms': 40.0}, None, quiet).data
+    assert data['avl']['CL_3D'] == pytest.approx(data['lifting_line']['CL_3D'], rel=0.05)
+    assert data['avl']['CDi'] == pytest.approx(data['lifting_line']['CDi'], rel=0.12)
 
 
 @pytest.mark.parametrize('change, says', [({'ribs': air.WING['ribs'][::-1]}, 'from the middle'), ({'ribs': air.WING['ribs'][:1]}, 'ribs'), ({'spar': {**air.WING['spar'], 'material': 'cheese'}}, 'CHEESE'), ({'mass_kg': -1}, 'mass_kg'), ({'category': 'rocket'}, 'category')])
