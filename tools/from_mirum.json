@@ -20,7 +20,9 @@
   "backend.tests.hypothesis_profiles": "tests.hypothesis_profiles",
   "cars": "uyan.cars",
   "backend.cars": "uyan.cars",
-  "tests.made_engines": "tests.cars.made_engines"
+  "tests.made_engines": "tests.cars.made_engines",
+  "dragsters": "uyan.dragsters",
+  "backend.dragsters": "uyan.dragsters"
  },
  "places": [
   [
@@ -106,6 +108,14 @@
   [
    "backend/dragsters",
    "src/uyan/dragsters"
+  ],
+  [
+   "backend/tests/test_race_car.py",
+   "tests/dragsters/test_race.py"
+  ],
+  [
+   "docs/dragsters/race.md",
+   "docs/co2-cars.md"
   ]
  ],
  "copies": [
@@ -464,6 +474,38 @@
     [
      "native/xfoil-headless.patch",
      "xfoil-headless.patch"
+    ]
+   ]
+  },
+  {
+   "from": "backend/dragsters/race",
+   "to": "src/uyan/dragsters/race",
+   "files": [
+    "car.py",
+    "rules.py",
+    "run.py",
+    "score.py",
+    "spread.py",
+    "deliver.py"
+   ]
+  },
+  {
+   "from": "backend/dragsters/race/cars",
+   "to": "src/uyan/dragsters/race/cars",
+   "files": [
+    "__init__.py",
+    "2025.json",
+    "2026.json",
+    "2027.json"
+   ]
+  },
+  {
+   "from": "backend/tests",
+   "to": "tests/dragsters",
+   "files": [
+    [
+     "test_race_car.py",
+     "test_race.py"
     ]
    ]
   }
@@ -1211,6 +1253,57 @@
     [
      "print(f'MIRUM_{name.upper()}_BIN={path}')",
      "print(f'UYAN_{name.upper()}_BIN={path}')"
+    ]
+   ]
+  },
+  "src/uyan/dragsters/race/deliver.py": {
+   "why": "Parts are drawn and measured in Mirum.",
+   "drop": [
+    "OVERLAP",
+    "KISS",
+    "CarFailed",
+    "_kind",
+    "measure",
+    "measured",
+    "write",
+    "COLOURS"
+   ],
+   "swap": [
+    [
+     "\"\"\"One car as files, each measured again after it was written: the assembly, the body to machine, the data and the scorecard.\"\"\"",
+     "\"\"\"Everything that is known of one car, as plain numbers and as a scorecard.\"\"\""
+    ],
+    [
+     "import json\nfrom pathlib import Path\n\nimport cadquery as cq\n\nfrom . import cars, solids, spread\n",
+     "from . import cars, spread\n"
+    ],
+    [
+     "from .rules import GUIDE, SEASONS\nfrom .score import as_runner, score, standing\n",
+     "from .rules import GUIDE, SEASONS\nfrom .score import as_runner, score\n"
+    ]
+   ]
+  },
+  "tests/dragsters/test_race.py": {
+   "why": "How cars are searched for and drawn is tested in Mirum.",
+   "drop": [
+    "test_the_strategy_finds_the_bottom_of_a_narrow_valley",
+    "test_no_car_is_given_to_the_search",
+    "test_a_random_car_has_related_neighbours_and_no_favourite_shape",
+    "test_a_random_car_is_brought_near_the_rules",
+    "test_a_search_stops_on_time",
+    "test_a_found_car_keeps_to_the_rules",
+    "test_the_whole_car_as_files",
+    "test_sizes_are_measured_right_where_the_belly_curves",
+    "test_a_car_that_breaks_a_rule_is_not_written"
+   ],
+   "swap": [
+    [
+     "\"\"\"Whole CO2 race cars: the rules, weight and balance, the run against closed forms, the search and the finished files.\"\"\"",
+     "\"\"\"Whole CO2 race cars: the rules, weight and balance, and the run against closed forms.\"\"\""
+    ],
+    [
+     "# ------------------------------------------------------------------ the search\n\n",
+     "# ------------------------------------------------------------------ the cars that Mirum found\n\n"
     ]
    ]
   }
