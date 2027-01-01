@@ -36,6 +36,8 @@ def test_a_design_is_tested_saved_and_told(tmp_path, capsys):
     assert code == 0 and '5 of 5 checks passed' in out
     folder = next((tmp_path / 'out').iterdir())
     assert {p.name for p in folder.iterdir()} == {'scorecard.md', 'report.json'} and '5 of 5 passed' in (folder / 'scorecard.md').read_text(encoding='utf-8')
+    kept = json.loads((folder / 'report.json').read_text(encoding='utf-8'))
+    assert kept['data']['samples'] and kept['lines'] == []  # the numbers behind it, and not their names among what is read
     code, out, _ = run(capsys, 'test', good, bad, '--no-files', '--json')
     told = json.loads(out)
     assert code == 1 and [t['passed'] for t in told] == [True, False] and told[0]['test'] == 'beam'

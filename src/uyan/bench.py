@@ -8,7 +8,7 @@ import importlib
 import json
 import pkgutil
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import KW_ONLY, dataclass, field
 from pathlib import Path
 
 
@@ -22,6 +22,7 @@ class Report:
     facts: list = field(default_factory=list)  # (name, value in words)
     checks: list = field(default_factory=list)  # {'name', 'passed', 'says'}
     note: str = ''  # what was not simulated, and how far off the rest can be
+    _: KW_ONLY
     lines: list = field(default_factory=list)  # more to read, as it is
     data: dict = field(default_factory=dict)  # the numbers behind it, for report.json
     files: list = field(default_factory=list)  # (name, what it is): what the bench saved itself

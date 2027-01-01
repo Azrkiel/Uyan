@@ -33,7 +33,7 @@ def circuit(design, folder, say, *, run: str | None = None, models=()) -> Report
     with tempfile.TemporaryDirectory() as spare:
         files, refusal = simulate.simulate(design.file, analysis=run, models=models, folder=folder or Path(spare), screen=told)
     checks = [{'name': 'The circuit can be simulated', 'passed': refusal is None, 'says': simulate.message(refusal) if refusal else ''}]
-    return Report(f'Circuit {design.file.stem}', [], checks, 'Each part is as good as its model. Heat, wires and copper on the board are not simulated.', told.lines, files=files)
+    return Report(f'Circuit {design.file.stem}', [], checks, 'Each part is as good as its model. Heat, wires and copper on the board are not simulated.', lines=told.lines, files=files)
 
 
 BENCHES = [Bench('circuit', 'Circuit', 'The voltage of every net and the current and power of every part, at rest, over time and over frequency, with noise, distortion and stability where asked.', circuit, read=read,

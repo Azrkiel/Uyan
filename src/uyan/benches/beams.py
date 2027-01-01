@@ -37,7 +37,7 @@ def beam(design: dict, folder, say, **_) -> Report:
               {'name': 'A finer mesh says the same', 'passed': change < structural.MESH_CHANGE_LIMIT, 'says': f'{change:.2g} between the two finest'},
               {'name': 'The clamp carries the whole load', 'passed': pull <= structural.REACTION_ERROR_LIMIT, 'says': f'{pull:.2g} off'}]
     return Report('Beam clamped at one end, pushed at the other', [('Size', f'{spec.length_mm:g} x {spec.width_mm:g} x {spec.height_mm:g} mm'), ('Its end moves', f'{bends:.4g} mm'), ('Stress at the clamp', f'{stress:.4g} MPa'), ('Turning moment at the clamp', f'{abs(last["root_reaction_moment_n_mm"]) / 1000:.4g} Nm')], checks,
-                  'A slender straight beam with an ideal clamp, bent a little: no shear, no buckling, no fatigue, no stress where a real clamp grips.', {'samples': found['samples']})
+                  'A slender straight beam with an ideal clamp, bent a little: no shear, no buckling, no fatigue, no stress where a real clamp grips.', data={'samples': found['samples']})
 
 
 def plate(design: dict, folder, say, **_) -> Report:
@@ -63,7 +63,7 @@ def plate(design: dict, folder, say, **_) -> Report:
     facts = [('Size', f'{spec.length_a_mm:g} x {spec.width_b_mm:g} x {spec.thickness_mm:g} mm'), ('Edges', spec.edge_condition.replace('_', ' ')), ('Pressure', f'{spec.pressure_mpa * 1000:g} kPa')]
     if last:
         facts += [('Its middle moves', f'{last["w_max"]:.4g} mm'), ('Greatest stress (von Mises)', f'{last["vm_max_mpa"]:.4g} MPa')]
-    return Report('Plate under even pressure', facts, checks, ' '.join(f'{line}.' for line in report['limitations']), report)
+    return Report('Plate under even pressure', facts, checks, ' '.join(f'{line}.' for line in report['limitations']), data=report)
 
 
 def bar(design: dict, folder, say, **_) -> Report:
@@ -86,7 +86,7 @@ def bar(design: dict, folder, say, **_) -> Report:
         r = stages['clearance']['result']
         facts += [('It grows by', f'{r["expansion_m"] * 1e6:.2f} thousandths of a mm'), ('Gap left', f'{r["gap_m"] * 1e3:.4f} mm')]
         checks[-1]['says'] = f'{r["margin_m"] * 1e3:.4f} mm more than the {spec.clearance_allowance_mm:g} mm asked for'
-    return Report('Bar that is heated at one end', facts, checks, 'Steady heat along a straight bar whose sides let none out. No contact resistance, no radiation, one conductivity at every temperature.', found)
+    return Report('Bar that is heated at one end', facts, checks, 'Steady heat along a straight bar whose sides let none out. No contact resistance, no radiation, one conductivity at every temperature.', data=found)
 
 
 BENCHES = [
