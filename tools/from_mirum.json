@@ -22,7 +22,10 @@
   "backend.cars": "uyan.cars",
   "tests.made_engines": "tests.cars.made_engines",
   "dragsters": "uyan.dragsters",
-  "backend.dragsters": "uyan.dragsters"
+  "backend.dragsters": "uyan.dragsters",
+  "gliders": "uyan.gliders",
+  "gliders.search": "uyan.gliders.limits",
+  "backend.tests.test_glider_model": "tests.gliders.test_model"
  },
  "places": [
   [
@@ -116,6 +119,10 @@
   [
    "docs/dragsters/race.md",
    "docs/co2-cars.md"
+  ],
+  [
+   "backend/gliders/",
+   "src/uyan/gliders/"
   ]
  ],
  "copies": [
@@ -506,6 +513,54 @@
     [
      "test_race_car.py",
      "test_race.py"
+    ]
+   ]
+  },
+  {
+   "from": "backend/gliders",
+   "to": "src/uyan/gliders",
+   "files": [
+    "__init__.py",
+    "spec.py",
+    "design_spec.py",
+    "flight_conditions.py",
+    [
+     "search.py",
+     "limits.py"
+    ]
+   ]
+  },
+  {
+   "from": "backend/gliders/model",
+   "to": "src/uyan/gliders/model",
+   "files": [
+    "__init__.py",
+    "config.py",
+    "components.py",
+    "assembly.py",
+    "analysis.py",
+    "export.py"
+   ]
+  },
+  {
+   "from": "backend/tests",
+   "to": "tests/gliders",
+   "files": [
+    [
+     "test_glider_model.py",
+     "test_model.py"
+    ],
+    [
+     "test_glider_flight_conditions.py",
+     "test_flight_conditions.py"
+    ],
+    [
+     "test_glider_search.py",
+     "test_limits.py"
+    ],
+    [
+     "test_glider_explorer.py",
+     "test_design_spec.py"
     ]
    ]
   }
@@ -1308,6 +1363,152 @@
     [
      "# ------------------------------------------------------------------ the search\n\n",
      "# ------------------------------------------------------------------ the cars that Mirum found\n\n"
+    ]
+   ]
+  },
+  "src/uyan/gliders/__init__.py": {
+   "why": "Designs are explored in Mirum.",
+   "swap": [
+    [
+     "\"\"\"Passive glider design exploration; no LLM calls.\"\"\"",
+     "\"\"\"Small passive gliders: one design, its balance, trim, stability and glide.\"\"\""
+    ]
+   ]
+  },
+  "src/uyan/gliders/limits.py": {
+   "why": "Designs are searched for in Mirum; its limits on one design stay.",
+   "drop": [
+    "sample",
+    "search"
+   ],
+   "swap": [
+    [
+     "\"\"\"Seeded exploration followed by bounded refinement of the leading candidates.\"\"\"\nimport copy\nimport math\nimport random\nfrom collections import Counter\nfrom dataclasses import asdict\nfrom pathlib import Path\nimport json\nimport zipfile\n\nfrom .spec import GliderRequest\nfrom .model.components import WingParams, FuselageParams, TailParams\nfrom .model.assembly import Glider\nfrom .model.analysis import evaluate\nfrom .model import export\nfrom .model.config import CONFIG\n",
+     "\"\"\"What a design has to keep to, beside the limits of ``model.analysis``.\"\"\"\nimport math\n"
+    ],
+    [
+     "STL meshes are not STEP solids.')",
+     "')"
+    ]
+   ]
+  },
+  "src/uyan/gliders/model/config.py": {
+   "why": "Nothing is generated here, so there is no run.py.",
+   "swap": [
+    [
+     "All knobs for the glider generator live here.\n",
+     "The mission, the mass model, the ranges and the limits of a glider.\n"
+    ],
+    [
+     " Change a value, re-run `python run.py`, compare results.\n",
+     "\n"
+    ]
+   ]
+  },
+  "src/uyan/gliders/model/export.py": {
+   "why": "Drawings, templates and the sheet for building are made in Mirum.",
+   "until": "# ---------------------------------------------------------------------- #\n# Three-view drawing with CG / NP marked\n",
+   "swap": [
+    [
+     "\"\"\"\nOutputs for the best designs: STL meshes (per part + assembled), a three-view\ndrawing, 1:1 SVG cutting templates and a build spec sheet.\n\"\"\"",
+     "\"\"\"STL meshes, per part and assembled.\"\"\""
+    ],
+    [
+     "import math\nimport os\n",
+     "import os\n"
+    ],
+    [
+     "import numpy as np\nimport matplotlib\nmatplotlib.use(\"Agg\")\nimport matplotlib.pyplot as plt\n",
+     "import numpy as np\n"
+    ],
+    [
+     "from .components import Surface, naca\n",
+     ""
+    ]
+   ]
+  },
+  "tests/gliders/test_model.py": {
+   "why": "Uyan is installed for its tests, so that no path has to be set.",
+   "swap": [
+    [
+     "import os\nimport sys\n",
+     ""
+    ],
+    [
+     "sys.path.insert(0, os.path.join(os.path.dirname(__file__), \"..\"))\n\n",
+     ""
+    ]
+   ]
+  },
+  "tests/gliders/test_flight_conditions.py": {
+   "why": "The meshes for a browser and the ZIP of an evaluation are made in Mirum.",
+   "drop": [
+    "test_specified_evaluation_exports_exact_conditions_and_placement"
+   ],
+   "swap": [
+    [
+     "import json\nimport zipfile\n\n",
+     ""
+    ],
+    [
+     "from uyan.gliders.preview import preview, metadata\nfrom uyan.gliders.evaluation import run_evaluation\n",
+     ""
+    ],
+    [
+     "    assert preview(one)['geometry']['geometry_digest'] == preview(two)['geometry']['geometry_digest']\n",
+     "    assert one.build() == two.build()\n"
+    ],
+    [
+     "    assert metadata()['flight_controls']['altitude_m']['maximum'] == 5000\n",
+     "    assert FlightConditions.model_json_schema()['properties']['altitude_m']['maximum'] == 5000\n"
+    ],
+    [
+     "    before = preview(baseline)['geometry']['geometry_digest']\n",
+     ""
+    ],
+    [
+     "    assert preview(baseline)['geometry']['geometry_digest'] == before\n",
+     "    assert gl == baseline.build()\n"
+    ]
+   ]
+  },
+  "tests/gliders/test_limits.py": {
+   "why": "Searching for designs and the web API are tested in Mirum.",
+   "until": "def test_actual_search_is_repeatable_and_exports_evaluated_trim(tmp_path):\n",
+   "drop": [
+    "test_refinement_preserves_locked_parameters_and_configuration"
+   ],
+   "swap": [
+    [
+     "import asyncio\nimport copy\nimport json\nimport random\nfrom pathlib import Path\nimport zipfile\n\nimport pytest\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom pydantic import ValidationError\nfrom slowapi import Limiter\nfrom slowapi.util import get_remote_address\n",
+     "import copy\n\nimport pytest\nfrom pydantic import ValidationError\n"
+    ],
+    [
+     "from uyan.gliders.limits import sample, admissible, search\nfrom uyan.gliders import api\n",
+     "from uyan.gliders.design_spec import preset\nfrom uyan.gliders.limits import admissible\n"
+    ],
+    [
+     "    cfg = GliderRequest(ranges={'fuselage': {'wing_station_in_pod': [0.5, 0.5]}}).configuration()\n    gl = sample(random.Random(42), cfg, 1)\n",
+     "    gl = preset(GliderRequest(ranges={'fuselage': {'wing_station_in_pod': [0.5, 0.5]}})).build()\n"
+    ]
+   ]
+  },
+  "tests/gliders/test_design_spec.py": {
+   "why": "The explorer in the browser and the web API are tested in Mirum.",
+   "drop": [
+    "ROOT",
+    "test_preview_does_not_evaluate_or_export",
+    "test_browser_geometry_matches_canonical_meshes",
+    "test_preview_and_evaluation_api_share_bounded_scheduler"
+   ],
+   "swap": [
+    [
+     "import json\nimport subprocess\nfrom pathlib import Path\n\nimport numpy as np\nimport pytest\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom slowapi import Limiter\nfrom slowapi.util import get_remote_address\n",
+     "import pytest\n"
+    ],
+    [
+     "from uyan.gliders.preview import preview, metadata\nfrom uyan.gliders import api\n",
+     ""
     ]
    ]
   }

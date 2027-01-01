@@ -12,7 +12,10 @@ requires-python = ">=3.12,<3.14"
 dynamic = ["version"]
 # The versions that Mirum pins, so that both give the same numbers.
 dependencies = [
+  "aerosandbox==4.2.10",  # the air around gliders
+  "casadi==3.8.2",  # for aerosandbox
   "httpx==0.28.1",
+  "neuralfoil==0.3.3",  # for aerosandbox: the sections of its wings
   "numpy==2.2.6",
   "pydantic==2.9.2",
   "scipy==1.15.3",

@@ -190,3 +190,31 @@ def co2_cars(get):
             run = score.as_runner(car, found['aero'])
             out.append([found, standing(car), car.judge(), spread.races(run, rough=found['rough']['drag_area'], calm=found['calm']['drag_area'], days=60)])
     return out
+
+
+# ------------------------------------------------------------------ gliders
+
+def _gliders(get):
+    spec = get('gliders.design_spec')
+    return [spec.preset(get('gliders.spec').GliderRequest(ranges={'wing': {'style': [wing]}, 'fuselage': {'style': [body]}, 'tail': {'kind': [tail]}}))
+            for wing, body, tail in (('tapered', 'pod_boom', 'conventional'), ('elliptical', 'torpedo', 'T'), ('polyhedral', 'slab', 'V'), ('polyhedral', 'pod_boom', 'conventional'))]
+
+
+@case('gliders:balance, trim, glide and how they right themselves')
+def gliders(get):
+    out = []
+    for spec in _gliders(get):
+        glider = spec.build()
+        found = get('gliders.search').admissible(glider, spec.request, get('gliders.model.analysis').evaluate(glider))
+        out.append([found, get('gliders.design_spec').placement(glider), glider.mass_summary()])
+    return out
+
+
+@case('gliders:forces at a given speed and angle')
+def glider_forces(get):
+    spec = get('gliders.design_spec')
+    out = []
+    for glider, (speed, up, sideways, high) in product(_gliders(get), ((5, 4, 0, 0), (7, -3, 5, 1500), (12, 9, -8, 5000))):
+        glider.flight_conditions = spec.FlightConditions(mode='specified', airspeed_m_s=speed, alpha_deg=up, beta_deg=sideways, altitude_m=high)
+        out.append(get('gliders.flight_conditions').evaluate_conditions(glider.build(), glider))
+    return out
