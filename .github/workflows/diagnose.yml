@@ -1,0 +1,26 @@
+name: Diagnose
+on:
+  push:
+    branches: [diagnose/macos]
+permissions:
+  contents: read
+jobs:
+  look:
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2, 3]
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: |
+          sysctl -n machdep.cpu.brand_string hw.ncpu
+          python3 -m pip install --break-system-packages uv==0.11.32
+          uv venv --python 3.12
+          uv pip install -e ".[test]"
+          uv run --no-sync python -c "import numpy; numpy.show_config()"
+          for p in 1 2 3; do uv run --no-sync python tools/diagnose.py 120 > out$p.txt 2>&1 & done; wait
+          cat out*.txt
