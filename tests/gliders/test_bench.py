@@ -48,7 +48,7 @@ def test_designs_as_mirum_saves_them_are_the_same_glider():
 
 
 def test_a_change_is_seen(plain):
-    small = gliders.glider(changed('tail', h_span=0.2), None, quiet)
+    small = gliders.glider(changed('tail', h_span=0.15), None, quiet)
     assert 'Its tail has the right size' in failed(small) and 'L_over_D' not in small.data and 'was not worked out' in small.note
     flat = gliders.glider(changed('wing', dihedral_deg=3), None, quiet)
     assert flat.data['Clb'] > plain.data['Clb']
