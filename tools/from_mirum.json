@@ -8,7 +8,9 @@
   "engineering.plate_verify": "uyan.beams.plate_verify",
   "engineering.beam_fea": "uyan.beams.beam_fea",
   "vendor.mirum_kernel.structural": "uyan.beams.structural",
-  "vendor.mirum_kernel": "uyan.beams"
+  "vendor.mirum_kernel": "uyan.beams",
+  "mirum_terminal.circuits": "uyan.circuits",
+  "hypothesis_profiles": "tests.hypothesis_profiles"
  },
  "places": [],
  "copies": [
@@ -74,6 +76,50 @@
    "to": "tests/beams",
    "files": [
     "plate_benchmarks-v1.json"
+   ]
+  },
+  {
+   "from": "mirum_terminal/circuits",
+   "to": "src/uyan/circuits",
+   "files": [
+    "engine.py",
+    "project.py",
+    "simulate.py",
+    "page.py",
+    "page.html",
+    "logic.js"
+   ]
+  },
+  {
+   "from": "backend/tests",
+   "to": "tests",
+   "files": [
+    "hypothesis_profiles.py"
+   ]
+  },
+  {
+   "from": "mirum_terminal/tests",
+   "to": "tests/circuits",
+   "files": [
+    "test_circuits.py",
+    "test_circuit_logic.py",
+    "circuit_logic.js"
+   ]
+  },
+  {
+   "from": "examples/circuits",
+   "to": "examples/circuits",
+   "files": [
+    "counter.cir",
+    "amplifier/amplifier.kicad_pro",
+    "amplifier/amplifier.kicad_sch"
+   ]
+  },
+  {
+   "from": "docs",
+   "to": "docs",
+   "files": [
+    "circuits.md"
    ]
   }
  ],
@@ -197,6 +243,173 @@
   "tests/beams/test_plate_qualification.py": {
    "why": "The rest tests how Mirum builds and packs a plate.",
    "until": "import asyncio\n"
+  },
+  "src/uyan/circuits/engine.py": {
+   "why": "Uyan keeps the engine in a folder of its own, and its errors are errors about a design.",
+   "all": [
+    [
+     "MIRUM_CIRCUIT_ENGINE",
+     "UYAN_CIRCUIT_ENGINE"
+    ]
+   ],
+   "swap": [
+    [
+     "from ..build import BuildError",
+     "from ..bench import DesignError"
+    ],
+    [
+     "class CircuitError(BuildError)",
+     "class CircuitError(DesignError)"
+    ],
+    [
+     "from ..signin import config_folder",
+     "from ..saving import config_folder"
+    ],
+    [
+     "that Mirum fetches once",
+     "that Uyan fetches once"
+    ],
+    [
+     "not the one this version of Mirum knows. Nothing was run. '\n                           'Try again, or run \"mirum update\"')",
+     "not the one this version of Uyan knows. Nothing was run. '\n                           'Try again, or install the newest Uyan')"
+    ],
+    [
+     "which Mirum does not give",
+     "which Uyan does not give"
+    ]
+   ]
+  },
+  "src/uyan/circuits/project.py": {
+   "why": "Names Uyan in a text.",
+   "swap": [
+    [
+     "is from a newer Mirum. Run \"mirum update\"",
+     "is from a newer Mirum than this Uyan knows"
+    ]
+   ]
+  },
+  "src/uyan/circuits/page.py": {
+   "why": "Only the page of a circuit; that of a board shows a drawing.",
+   "drop": [
+    "write_board"
+   ],
+   "swap": [
+    [
+     "from .. import preview\n",
+     "from ..saving import safe\n"
+    ],
+    [
+     "preview.safe(data)",
+     "safe(data)"
+    ],
+    [
+     "\"\"\"The pages of a circuit and of a board: one HTML file each, with all its data in it. They need no server and no network.\"\"\"",
+     "\"\"\"The page of a circuit: one HTML file with all its data in it. It needs no server and no network.\"\"\""
+    ]
+   ]
+  },
+  "src/uyan/circuits/page.html": {
+   "why": "Names Uyan.",
+   "swap": [
+    [
+     "<title>Mirum circuit</title>",
+     "<title>Uyan circuit</title>"
+    ],
+    [
+     "and Mirum starts from it next time",
+     "and Uyan starts from it next time"
+    ]
+   ]
+  },
+  "src/uyan/circuits/simulate.py": {
+   "why": "Saves into the folder that the command gives it, and leaves it to the command to say where that is.",
+   "swap": [
+    [
+     "\"\"\"``mirum circuit``: simulates",
+     "\"\"\"Simulates"
+    ],
+    [
+     "from .. import build\nfrom ..shapes import slug\n",
+     "from ..saving import slug\n"
+    ],
+    [
+     "models=(), root: Path | None = None, screen) -> tuple[Path, bool]:\n    \"\"\"(the finished folder, whether the circuit could be simulated).\"\"\"",
+     "models=(), folder: Path, screen) -> tuple[list, dict | None]:\n    \"\"\"(the files that it saved, why the circuit could not be simulated).\"\"\""
+    ],
+    [
+     "    folder = build._folder((root or build.default_root()).expanduser().resolve(), slug(title) or 'circuit')\n    folder.mkdir(parents=True)\n",
+     ""
+    ],
+    [
+     "    screen.line(f'\\n{screen.bold(\"Saved in\")} {folder}')\n    for name, what in files:\n        screen.line(f'  {name}  {screen.dim(what)}')\n    return folder, refusal is None\n",
+     "    return files, refusal\n"
+    ]
+   ]
+  },
+  "tests/circuits/test_circuits.py": {
+   "why": "Asks the command of Uyan, which also saves a scorecard.",
+   "all": [
+    [
+     "MIRUM_CIRCUIT_ENGINE",
+     "UYAN_CIRCUIT_ENGINE"
+    ],
+    [
+     "'--no-view', ",
+     ""
+    ],
+    [
+     "['circuit', ",
+     "['test', "
+    ]
+   ],
+   "swap": [
+    [
+     "from mirum_terminal import circuits, cli\n",
+     "from uyan import circuits, cli\n"
+    ],
+    [
+     "'MIRUM_HOME'",
+     "'UYAN_HOME'"
+    ],
+    [
+     "['circuit.cir', 'circuit.html', 'signals.csv']",
+     "['circuit.cir', 'circuit.html', 'report.json', 'scorecard.md', 'signals.csv']"
+    ],
+    [
+     "['circuit.html', 'digital.csv', 'harmonics.csv', 'signals.csv', 'spectrum.csv']",
+     "['circuit.html', 'digital.csv', 'harmonics.csv', 'report.json', 'scorecard.md', 'signals.csv', 'spectrum.csv']"
+    ],
+    [
+     "parents[2] / 'examples'",
+     "parents[3] / 'examples'"
+    ]
+   ]
+  },
+  "tests/circuits/test_circuit_logic.py": {
+   "why": "Names the package of Uyan.",
+   "swap": [
+    [
+     "from mirum_terminal import circuits\n",
+     "from uyan import circuits\n"
+    ]
+   ]
+  },
+  "docs/circuits.md": {
+   "why": "Says how it is done with Uyan.",
+   "all": [
+    [
+     "mirum circuit",
+     "uyan test"
+    ],
+    [
+     "MIRUM_CIRCUIT_ENGINE",
+     "UYAN_CIRCUIT_ENGINE"
+    ],
+    [
+     "Mirum",
+     "Uyan"
+    ]
+   ]
   }
  }
 }

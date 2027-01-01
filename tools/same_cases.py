@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from itertools import product
+from pathlib import Path
 
 CASES = {}
 
@@ -40,3 +41,24 @@ def plates(get):
 def bars(get):
     t = get('vendor.mirum_kernel.thermal')
     return [t.run(t.Case(long, 0.01, 0.02, 167.0, watts, 300.0, 'bar.cold_end', 'bar.hot_end', 'bar.sides', 2.36e-5, 293.15, t.FREE, 4e-4, 1e-4, t.FIELD_REF)) for long, watts in product((0.05, 0.2), (0.7, 30.0))]
+
+
+# ------------------------------------------------------------------ circuits
+
+EXAMPLES = Path(__file__).resolve().parents[1] / 'examples'
+
+
+def _circuit(get, file: str, analyses: list, **how):
+    engine, project = get('mirum_terminal.circuits.engine'), get('mirum_terminal.circuits.project')
+    ran, circuit = engine.Engine(engine.find()), project.find(EXAMPLES / 'circuits' / file)
+    return [circuit.ask(ran, [a], **how)['results'] for a in analyses]
+
+
+@case('circuits:the amplifier that KiCad drew')
+def amplifier(get):
+    return _circuit(get, 'amplifier', ['.op', '.tran 5u 10m', '.ac dec 20 10 10meg', '.dc V2 0 20 0.1'], measure=True)
+
+
+@case('circuits:the counter with digital parts')
+def counter(get):
+    return _circuit(get, 'counter.cir', ['.tran 50n 100u'])
