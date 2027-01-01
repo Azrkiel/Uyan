@@ -30,6 +30,7 @@ uyan compare                      # the simulators beside what was measured or p
 |---|---|
 | `beam` | How far a cantilever bends under a force at its end, and its stress at the clamp |
 | `plate` | How far a flat plate bends under pressure, and its greatest stress |
+| [`circuit`](docs/circuits.md) | The voltages, currents and power in a circuit from KiCad or a SPICE deck, at rest, over time and over frequency |
 | `hot-bar` | How hot a bar gets that is heated at one end, how much it grows, and whether its gap closes |
 
 ## Where it comes from

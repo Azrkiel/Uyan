@@ -22,6 +22,7 @@ class Report:
     facts: list = field(default_factory=list)  # (name, value in words)
     checks: list = field(default_factory=list)  # {'name', 'passed', 'says'}
     note: str = ''  # what was not simulated, and how far off the rest can be
+    lines: list = field(default_factory=list)  # more to read, as it is
     data: dict = field(default_factory=dict)  # the numbers behind it, for report.json
     files: list = field(default_factory=list)  # (name, what it is): what the bench saved itself
 
@@ -30,12 +31,12 @@ class Report:
         return all(c['passed'] for c in self.checks)
 
     def plain(self) -> dict:
-        return {'title': self.title, 'passed': self.passed, 'facts': [list(f) for f in self.facts], 'checks': [{'name': c['name'], 'passed': bool(c['passed']), 'says': str(c.get('says') or '')} for c in self.checks], 'note': self.note, 'data': self.data}
+        return {'title': self.title, 'passed': self.passed, 'facts': [list(f) for f in self.facts], 'checks': [{'name': c['name'], 'passed': bool(c['passed']), 'says': str(c.get('says') or '')} for c in self.checks], 'note': self.note, 'lines': self.lines, 'data': self.data}
 
     def scorecard(self) -> str:
         good = sum(bool(c['passed']) for c in self.checks)
         cell = lambda text: str(text).replace('|', '\\|').replace('\n', ' ')  # noqa: E731
-        return '\n'.join([f'# {self.title}', '', self.note, '', '| | |', '|---|---|', *(f'| {cell(a)} | {cell(b)} |' for a, b in self.facts), '', f'## Checks: {good} of {len(self.checks)} passed', '', '| Check | | |', '|---|---|---|',
+        return '\n'.join([f'# {self.title}', '', self.note, '', '| | |', '|---|---|', *(f'| {cell(a)} | {cell(b)} |' for a, b in self.facts), '', *(['```text', *self.lines, '```', ''] if self.lines else []), f'## Checks: {good} of {len(self.checks)} passed', '', '| Check | | |', '|---|---|---|',
                           *(f'| {cell(c["name"])} | {"ok" if c["passed"] else "**no**"} | {cell(c.get("says") or "")} |' for c in self.checks), ''])
 
 
@@ -48,6 +49,7 @@ class Bench:
     knows: Callable = lambda design: False  # noqa: E731 - whether a design, as read from its file, is one for this bench
     read: Callable | None = None  # (path) -> design, where that is more than reading JSON
     files: tuple = ()  # names and endings of its files, such as 'engine.json' or '.cir'
+    options: tuple = ()  # what only this bench takes: (name, what argparse needs of it)
     example: dict | None = None  # a design to start from
     against: Callable | None = None  # (say) -> rows that set the simulator beside what was measured or published
 
@@ -80,10 +82,13 @@ def opened(path: Path, key: str | None = None) -> tuple[Bench, object]:
     """(the bench for the design in a file or folder, the design)."""
     benches = [called(key)] if key else every()
     if path.is_dir():
-        there = [path / name for b in benches for name in b.files if not name.startswith('.') and (path / name).is_file()]
-        if not there:
+        names = {p.name: p for p in path.iterdir()}
+        found = [(b, names[name]) for b in benches for name in b.files if name in names]
+        found = found or [(b, p) for b in benches for p in sorted(names.values()) if p.suffix.lower() in b.files]
+        if not found:
             raise DesignError(f'There is no design in {path}. Give the file itself')
-        path = there[0]
+        b, path = found[0]
+        return b, b.read(path) if b.read else _json(path)
     for b in benches:
         if b.read and (key or path.name in b.files or path.suffix.lower() in b.files):
             return b, b.read(path)

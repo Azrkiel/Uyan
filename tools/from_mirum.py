@@ -5,8 +5,8 @@
 
 ``from_mirum.json`` names the commit of Mirum and every file. A copy is Mirum's file with three kinds of change, all made
 here and none by hand: the names of packages (``engines`` is ``uyan.engines``) and of folders, parts that Uyan has no use
-for (``drop``: functions and values; ``until``: all from that text on), and single pieces of text (``swap``), each of which
-has to be there exactly once."""
+for (``drop``: functions and values; ``until``: all from that text on), and pieces of text: ``swap``, which has to be there
+exactly once, and ``all``, which is changed wherever it is."""
 from __future__ import annotations
 
 import ast
@@ -61,6 +61,10 @@ def made(data: bytes, path: str, change: dict, known: dict) -> bytes:
     if path.endswith(('.py', '.md')):
         for old, new in known['places']:
             text = text.replace(old, new)
+    for old, new in change.get('all', ()):
+        if old not in text:
+            raise SystemExit(f'{path}: {old!r} is not there')
+        text = text.replace(old, new)
     for old, new in change.get('swap', ()):
         if text.count(old) != 1:
             raise SystemExit(f'{path}: {old!r} is there {text.count(old)} times, not once')

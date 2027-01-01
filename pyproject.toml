@@ -12,8 +12,10 @@ requires-python = ">=3.12,<3.14"
 dynamic = ["version"]
 # The versions that Mirum pins, so that both give the same numbers.
 dependencies = [
+  "httpx==0.28.1",
   "numpy==2.2.6",
   "pydantic==2.9.2",
+  "wasmtime==51.0.0",  # runs the circuit engine, which is fetched on first use
 ]
 
 [project.optional-dependencies]

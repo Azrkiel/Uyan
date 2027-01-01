@@ -32,6 +32,8 @@ def tell(report: Report, folder: Path | None) -> None:
     wide = min(max((len(a) for a, _ in report.facts), default=0), 62)
     for name, value in report.facts:
         print(f'  {name:{wide}}  {value}')
+    for line in report.lines:
+        print(line)
     bad = [c for c in report.checks if not c['passed']]
     print(f'\n  {len(report.checks) - len(bad)} of {len(report.checks)} checks passed')
     for c in bad:
@@ -44,14 +46,29 @@ def tell(report: Report, folder: Path | None) -> None:
             print(f'  {name}  {what}')
 
 
+def _own(args, bench) -> dict:
+    """The options that this bench takes. One that was given for another kind of design is refused, not left out."""
+    own = {name for name, _ in bench.options}
+    given = {name: value for b in every() for name, _ in b.options if (value := getattr(args, name.strip('-').replace('-', '_'))) not in (None, False, [])}
+    if odd := sorted(set(given) - own):
+        raise DesignError(f'{odd[0]} says nothing to the test "{bench.key}"')
+    return {name.strip('-').replace('-', '_'): value for name, value in given.items()}
+
+
 def test(args) -> int:
     worst = PASSED
     told = []
     say = (lambda text: None) if args.json else (lambda text: print(f'  {text}', file=sys.stderr, flush=True))
     for path in args.design:
         bench, design = opened(path.expanduser(), args.bench)
+        own = _own(args, bench)
         folder = None if args.no_files else _folder(args.out.expanduser().resolve(), bench.key)
-        report = bench.run(design, folder, say)
+        try:
+            report = bench.run(design, folder, say, **own)
+        except DesignError:
+            if folder:
+                folder.rmdir() if not any(folder.iterdir()) else None
+            raise
         if folder:
             mine = [('report.json', 'every number, fact and check')]
             (folder / 'report.json').write_text(json.dumps(report.plain(), indent=1, default=float) + '\n', encoding='utf-8')
@@ -95,6 +112,9 @@ def parser() -> argparse.ArgumentParser:
     q.add_argument('--out', type=Path, default=Path('uyan-results'), help='where the results go (uyan-results)')
     q.add_argument('--no-files', action='store_true', help='only print them')
     q.add_argument('--json', action='store_true', help='print them as JSON, for another program')
+    for b in every():
+        for name, how in b.options:
+            q.add_argument(name, **{**how, 'help': f'{how["help"]} ({b.key})'})
     q = sub.add_parser('compare', help='sets the simulators beside what was measured or published')
     q.add_argument('bench', nargs='*', metavar='NAME')
     return p
