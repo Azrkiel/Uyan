@@ -42,6 +42,9 @@ jobs:
         run: |
           uv run --no-sync python -c "from uyan.circuits import engine; open('engine.wasm', 'wb').write(engine.find(print))"
           echo "UYAN_CIRCUIT_ENGINE=$PWD/engine.wasm" >> "$GITHUB_ENV"
+      - name: Fetch XFOIL, for the tests of an aerofoil
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends xfoil
       - name: Test
         run: uv run --no-sync python -m pytest -q --tb=short --durations=10 -p no:cacheprovider $(find tests -name 'test_*.py' | sort | awk 'NR % 3 == ${{ matrix.part }} - 1')
 

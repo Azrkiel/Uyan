@@ -109,3 +109,36 @@ def opposed(get):
 def honda(get):
     published = get('engines.published')
     return published.compare(published.ENGINES[0], rounds=3, many=12, pipes=None)
+
+
+# ------------------------------------------------------------------ air
+
+def _ellipsoid(law, long: float, wide: float, high: float):
+    import numpy as np
+    half = [wide / 2 * max(0.0, 1 - (2 * x / long - 1) ** 2) ** 0.5 for x in np.linspace(0, long, 13)]
+    return law.Body([law.Station(float(x), 2 * r, high + r, high - r, high) if 0 < k < 12 else law.Station(float(x), 0, high, high, high) for k, (x, r) in enumerate(zip(np.linspace(0, long, 13), half))], round_tail=True)
+
+
+@case('air:smooth bodies near a track and far from it')
+def bodies(get):
+    law, panels = get('smooth.law'), get('smooth.panels')
+    at = law.Station
+    made = [law.Body([at(0, 0, 14, 14, 14), at(40, 35, 21, 7, 14), at(120, 30, 36, 10, 20), at(185, 42, 51, 5, 28), at(255, 30, 51, 21, 36)]),
+            law.Body([at(0, 0, 20, 20, 20), at(15, 21, 16.25, 5.25, 10.75), at(30, 8, 15, 2, 8.5)]), _ellipsoid(law, 300, 50, 28), _ellipsoid(law, 100, 100, 5000)]
+    return [[b.volume(), b.tightest_bend(), *(vars(a) for a in panels.airs(b, (None, 2.0), speed=speed))] for b in made for speed in (11.0, 24.0)]
+
+
+@case('air:wings by the lifting line')
+def wings(get):
+    import math
+    line = get('analysis.lifting_line')
+    at = [abs(math.cos(math.pi * k / 30)) for k in range(1, 30)]
+    return [line.prandtl_lifting_line([1.4 * (1 - (1 - taper) * f) for f in at], [twist * f for f in at], 6.0, -2.1, 9.0, angle, 40.0, 1.1, 29) for taper, twist, angle in product((1.0, 0.5, 0.2), (0.0, -3.0), (1.0, 8.0))]
+
+
+@case('air:flight loads and spars')
+def spars(get):
+    s = get('analysis.structures')
+    box = {'chord_root_m': 1.79, 'thickness_to_chord': 0.12, 'cap_area_m2': 9e-4, 'spar_web_thickness_m': 8e-4, 'n_spars': 2}
+    return [s.analyze_wing_structure({'mtow_kg': kg, 'cruise_alt_m': high, 'cruise_speed_ms': fast, 'category': kind}, {'area_m2': 14.4, 'span_m': 10.7}, box, material=metal)
+            for kg, high, fast, kind, metal in product((700.0, 1900.0), (0.0, 3000.0, 12500.0), (45.0, 110.0), ('normal', 'acrobatic'), ('AL2024-T3', 'TI-6AL-4V'))]
