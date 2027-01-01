@@ -15,7 +15,7 @@ def _parts(design) -> bool:
 
 def knows(design) -> bool:
     """A glider as Uyan writes one, one that Mirum's search found, or the report of one that Mirum worked out."""
-    return isinstance(design, dict) and (design.get('kind') == 'glider' or _parts(design) or _parts(design.get('design')))
+    return isinstance(design, dict) and design.get('kind', 'glider') == 'glider' and ('kind' in design or _parts(design) or _parts(design.get('design')))
 
 
 def known(design: dict):

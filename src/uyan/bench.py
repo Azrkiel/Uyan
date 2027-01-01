@@ -89,7 +89,10 @@ def opened(path: Path, key: str | None = None) -> tuple[Bench, object]:
         if not found:
             raise DesignError(f'There is no design in {path}. Give the file itself')
         b, path = found[0]
-        return b, b.read(path) if b.read else _json(path)
+        if b.read:
+            return b, b.read(path)
+        design = _json(path)  # another kind of design can have a file of that name
+        return b if key else next((other for other in benches if other.knows(design)), b), design
     for b in benches:
         if b.read and (key or path.name in b.files or path.suffix.lower() in b.files):
             return b, b.read(path)

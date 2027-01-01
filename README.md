@@ -32,6 +32,9 @@ uyan compare                      # the simulators beside what was measured or p
 | [`car`](docs/cars/car.md) | How fast a whole car is, round a track and in a straight line, what it weighs, and whether its tub, crash tubes, wishbones, panels, brakes, cooling and wiring stand that |
 | [`co2-car`](docs/co2-cars.md) | How fast a CO2 dragster goes down its 20 m, how sure that is, and whether it keeps to the rules of its season |
 | [`glider`](docs/gliders.md) | How far a small glider glides, how to balance it and set its tail, and whether it rights itself |
+| [`glider-build`](docs/aircraft.md) | How far a glider gets once its parts are made and weighed, how sure that is, and whether its spar stands the launch |
+| [`layout`](docs/aircraft.md) | Whether a swept wing without a tail, a small wing in front or two wings in a row balance, and what their controls do |
+| [`aircraft`](docs/aircraft.md) | How an aircraft moves after a push, and whether that dies out |
 | [`body`](docs/air.md) | How much air drags on a smooth body near a moving track, and presses it down |
 | [`airfoil`](docs/air.md) | How much an aerofoil lifts and drags at every angle, and where the air lets go of it, with XFOIL |
 | [`wing`](docs/air.md) | Whether a wing holds its weight, what that costs, and whether its spar stands the strongest gust and turn |

@@ -30,6 +30,13 @@ def test_a_swap_has_to_be_there_exactly_once():
             made(text, 'a.md', swap=[['a', 'c']])
 
 
+def test_a_cut_goes_from_one_text_up_to_another():
+    assert made('a\nb\nc\nd\n', 'a.md', cut=[['b\n', 'd']]) == 'a\nd\n'
+    for text in ('a\nd\n', 'b\nb\nd\n', 'd\nb\n'):
+        with pytest.raises(SystemExit, match='not there once'):
+            made(text, 'a.md', cut=[['b\n', 'd']])
+
+
 def test_every_copy_is_here_and_every_change_has_a_reason():
     known = json.loads(from_mirum.LIST.read_text(encoding='utf-8'))
     here = from_mirum.files(known)
