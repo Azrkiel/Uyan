@@ -95,6 +95,8 @@ def test_an_elliptic_wing_lifts_as_the_theory_says():
     found = report.data['lifting_line']
     assert found['lift_per_rad'] == pytest.approx(2 * math.pi / (1 + 2 / (64 / area)), rel=0.01)
     assert found['span_efficiency_e'] == pytest.approx(1.0, abs=0.01)
+    if os.environ.get('UYAN_AVL_BIN'):
+        assert report.data['avl']['CL_3D'] == pytest.approx(found['CL_3D'], rel=0.05) and report.data['avl']['span_efficiency_e'] == pytest.approx(1.0, abs=0.03)
 
 
 def test_a_tapered_wing_is_the_same_on_both_sides_and_carries_its_weight():

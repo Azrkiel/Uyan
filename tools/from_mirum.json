@@ -862,7 +862,7 @@
    ]
   },
   "src/uyan/air/avl.py": {
-   "why": "AVL is the one that is installed.",
+   "why": "AVL is the one that is installed. A wing of more than six ribs gets more vortices along its span: the real AVL refuses it otherwise.",
    "swap": [
     [
      "analysis/avl.py — AVL",
@@ -887,6 +887,10 @@
     [
      "    if os.name == \"nt\":\n        # analysis/avl.py → <repo>/bin/avl.exe\n        return str(Path(__file__).resolve().parent.parent / \"bin\" / \"avl.exe\")\n\n",
      ""
+    ],
+    [
+     "    lines.append(\"10   1.0   20   1.0          | Nchord Cspace Nspan Sspace\")\n",
+     "    lines.append(f\"10   1.0   {max(20, 4 * (len(sections) - 1))}   1.0          | Nchord Cspace Nspan Sspace\")\n"
     ]
    ]
   },

@@ -236,7 +236,7 @@ def _build_avl_geometry(
     lines.append("SURFACE")
     lines.append(name)
     # Nchord Cspace  Nspan Sspace — chordwise/spanwise vortex distribution.
-    lines.append("10   1.0   20   1.0          | Nchord Cspace Nspan Sspace")
+    lines.append(f"10   1.0   {max(20, 4 * (len(sections) - 1))}   1.0          | Nchord Cspace Nspan Sspace")
     lines.append("YDUPLICATE")
     lines.append("0.0")
     lines.append("")
