@@ -217,12 +217,6 @@ def export_bundle(gl, directory, output_id):
             f.write(f'Mirum CEM {output_id}; mm; {label}'.encode().ljust(80, b' '))
         manifest.append(dict(name=name, file=path.name, material=material,
                              sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
-    export.export_templates(gl, str(directory))
-    for path in list(directory.glob('*.svg')):
-        if path.name.startswith(output_id + '_'):
-            continue
-        path.write_text(path.read_text().replace('<svg', f'<!-- Mirum CEM {output_id}; screening template -->\n<svg', 1))
-        path.rename(directory / f'{output_id}_{path.name}')
     if segmented.enabled(gl):
         return dict(output_id=output_id, parts=manifest, manufacturing_ready=False,
                     geometry_kind='segmented foam wing/rods/sleeves/bonds; tail/pod analysis OML',

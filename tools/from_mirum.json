@@ -2094,6 +2094,15 @@
      "``uyan.gliders.model.config``"
     ]
    ]
+  },
+  "src/uyan/aircraft/glider/geometry.py": {
+   "why": "Cutting templates are drawn in Mirum.",
+   "cut": [
+    [
+     "    export.export_templates(gl, str(directory))\n",
+     "    if segmented.enabled(gl):\n        return dict(output_id=output_id"
+    ]
+   ]
   }
  }
 }
