@@ -86,7 +86,15 @@ def test_without_the_programs_it_says_what_is_missing(monkeypatch):
 def elliptic(ribs=40):
     """Half an elliptic wing of 8 m span, whose lift the theory knows exactly."""
     y = 4 * np.sin(np.linspace(0, np.pi / 2, ribs))[:-1]
-    return [{'y_m': float(a), 'chord_m': float(math.sqrt(1 - (a / 4) ** 2))} for a in y] + [{'y_m': 4.0, 'chord_m': 1e-3}]
+    chords = [*(float(math.sqrt(1 - (a / 4) ** 2)) for a in y), 1e-3]
+    return [{'y_m': float(a), 'x_m': 0.25 * (1 - c), 'chord_m': c} for a, c in zip([*y, 4.0], chords)]  # its quarter line is straight, as the lifting line takes it
+
+
+def test_keeps_the_shape_of_a_wing_with_many_ribs():
+    ribs = [air.Rib(**r) for r in elliptic()]
+    few = air._few(ribs)
+    area = [np.trapezoid([r.chord_m for r in some], [r.y_m for r in some]) for some in (few, ribs)]
+    assert len(few) == 12 and few[0] is ribs[0] and few[-1] is ribs[-1] and area[0] == pytest.approx(area[1], rel=0.006)
 
 
 def test_an_elliptic_wing_lifts_as_the_theory_says():

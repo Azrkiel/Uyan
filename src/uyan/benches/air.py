@@ -188,11 +188,20 @@ def _whole_span(d: WingDesign, half: float) -> tuple[list, list]:
 
 
 def _few(ribs: list, most: int = 12) -> list:
-    """No more ribs than AVL can lay its vortices between, as evenly along the span as they come."""
+    """No more ribs than AVL can lay its vortices between: the ends, then each time the rib that a straight edge between its neighbours misses by most."""
     if len(ribs) <= most:
         return ribs
-    at = [ribs[-1].y_m * k / (most - 1) for k in range(most)]
-    return [ribs[k] for k in sorted({min(range(len(ribs)), key=lambda i: abs(ribs[i].y_m - y)) for y in at})]
+    import numpy as np
+    y, chord = (np.array([getattr(r, part) for r in ribs]) for part in ('y_m', 'chord_m'))
+    shape = np.array([[r.x_m, r.z_m, r.chord_m, r.chord_m * math.radians(r.twist_deg)] for r in ribs]).T
+    kept = [0, len(ribs) - 1]
+    while len(kept) < most:
+        off = sum(abs(line - np.interp(y, y[kept], line[kept])) for line in shape)
+        off[np.min(np.abs(y[:, None] - y[kept]), axis=1) < 0.01 * y[-1]] = -1.0  # too near another rib for a vortex of its own
+        if off.max() < 1e-9 * chord.max():
+            break
+        kept = sorted([*kept, int(off.argmax())])
+    return [ribs[k] for k in kept]
 
 
 def wing(design: dict, folder, say, *, avl: str | None = None) -> Report:
