@@ -187,6 +187,14 @@ def _whole_span(d: WingDesign, half: float) -> tuple[list, list]:
     return np.interp(at, y, [r.chord_m for r in d.ribs]).tolist(), np.interp(at, y, [r.twist_deg for r in d.ribs]).tolist()
 
 
+def _few(ribs: list, most: int = 12) -> list:
+    """No more ribs than AVL can lay its vortices between, as evenly along the span as they come."""
+    if len(ribs) <= most:
+        return ribs
+    at = [ribs[-1].y_m * k / (most - 1) for k in range(most)]
+    return [ribs[k] for k in sorted({min(range(len(ribs)), key=lambda i: abs(ribs[i].y_m - y)) for y in at})]
+
+
 def wing(design: dict, folder, say, *, avl: str | None = None) -> Report:
     from ..air import avl as vortices
     from ..air import structures
@@ -224,7 +232,7 @@ def wing(design: dict, folder, say, *, avl: str | None = None) -> Report:
         for part, name in (('bending', f'The spar stands the greatest pull {way}'), ('shear', f'Its webs stand the greatest pull {way}')):
             r = c[part]
             checks.append({'name': name, 'passed': r['passed'], 'says': f'{r["stress_magnitude_pa"] / 1e6:.4g} MPa, limit {r["allowable_pa"] / 1e6:g}'})
-    spec = {'name': 'wing', 'ref_area': area, 'ref_span': 2 * half, 'ref_chord': area / (2 * half), 'mach': min(0.9, d.speed_ms / air['speed_of_sound_ms']), 'sections': [{'le_x': r.x_m, 'le_y': r.y_m, 'le_z': r.z_m, 'chord': r.chord_m, 'incidence_deg': r.twist_deg - d.zero_lift_deg} for r in ribs]}
+    spec = {'name': 'wing', 'ref_area': area, 'ref_span': 2 * half, 'ref_chord': area / (2 * half), 'mach': min(0.9, d.speed_ms / air['speed_of_sound_ms']), 'sections': [{'le_x': r.x_m, 'le_y': r.y_m, 'le_z': r.z_m, 'chord': r.chord_m, 'incidence_deg': r.twist_deg - d.zero_lift_deg} for r in _few(ribs)]}
     other = None
     try:  # its sections have no camber of their own, so the angle of no lift goes into how they are set
         other = vortices.run_avl_analysis(spec, alpha_deg=angle, velocity_ms=d.speed_ms, density_kgm3=air['density_kgm3'], avl_bin=avl)
@@ -233,7 +241,9 @@ def wing(design: dict, folder, say, *, avl: str | None = None) -> Report:
         if avl:
             raise DesignError(f'There is no AVL at {avl}') from None
     except vortices.AvlRunError as exc:
-        raise DesignError(str(exc)) from None
+        if avl:
+            raise DesignError(str(exc)) from None
+        facts.append(('AVL, for comparison', 'stopped without an answer'))
     return Report('Wing and its spar', facts, checks, f'For sizing, and no proof that a wing is safe. The lifting line knows no sweep, no height and no drag of the skin{"" if other else ". AVL, which does know sweep, is not installed"}. The spar is two caps and its webs: buckling, joints, twisting and fatigue were not looked at. The lift is taken as spread like an ellipse.',
                   data={'loads': loads, 'lifting_line': {**at, 'root_angle_deg': angle, 'lift_per_rad': math.degrees(slope)}, **({'avl': {k: v for k, v in other.items() if k != 'forces_path'}} if other else {}), 'reserve_in_bending': bend})
 
