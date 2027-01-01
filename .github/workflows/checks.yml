@@ -48,7 +48,7 @@ jobs:
   air:
     name: With the real XFOIL and AVL
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -63,7 +63,7 @@ jobs:
           python3 tools/native/build.py --directory "$RUNNER_TEMP/native" || { tail -50 "$RUNNER_TEMP/native/build.log"; exit 1; }
           echo "UYAN_XFOIL_BIN=$RUNNER_TEMP/native/Xfoil/bin/xfoil" >> "$GITHUB_ENV"
           echo "UYAN_AVL_BIN=$RUNNER_TEMP/native/avl-build/src/avl" >> "$GITHUB_ENV"
-      - run: uv run --no-sync python -m pytest -q --tb=short -rs -p no:cacheprovider tests/air
+      - run: uv run --no-sync python -m pytest -q --tb=short -rs -p no:cacheprovider tests/air tests/aircraft
 
   mirum:
     name: The same as Mirum

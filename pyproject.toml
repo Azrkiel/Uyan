@@ -15,11 +15,12 @@ dependencies = [
   "aerosandbox==4.2.10",  # the air around gliders
   "casadi==3.8.2",  # for aerosandbox
   "httpx==0.28.1",
+  "networkx==3.4.2",  # for trimesh: counts the pieces of a part
   "neuralfoil==0.3.3",  # for aerosandbox: the sections of its wings
   "numpy==2.2.6",
   "pydantic==2.9.2",
   "scipy==1.15.3",
-  "trimesh==4.4.3",  # writes the shape of a car for OpenFOAM
+  "trimesh==4.4.3",  # the parts of a glider, and the shape of a car for OpenFOAM
   "wasmtime==51.0.0",  # runs the circuit engine, which is fetched on first use
 ]
 

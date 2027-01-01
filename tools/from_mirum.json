@@ -25,7 +25,72 @@
   "backend.dragsters": "uyan.dragsters",
   "gliders": "uyan.gliders",
   "gliders.search": "uyan.gliders.limits",
-  "backend.tests.test_glider_model": "tests.gliders.test_model"
+  "backend.tests.test_glider_model": "tests.gliders.test_model",
+  "cem": "uyan.aircraft",
+  "tests.test_cem_aero": "tests.aircraft.test_aero",
+  "backend.tests.test_cem_aero": "tests.aircraft.test_aero",
+  "tests.test_cem_aero_numerics": "tests.aircraft.test_aero_numerics",
+  "backend.tests.test_cem_aero_numerics": "tests.aircraft.test_aero_numerics",
+  "tests.test_cem_aero_polar_audit": "tests.aircraft.test_aero_polar_audit",
+  "backend.tests.test_cem_aero_polar_audit": "tests.aircraft.test_aero_polar_audit",
+  "tests.test_cem_aero_qualification": "tests.aircraft.test_aero_qualification",
+  "backend.tests.test_cem_aero_qualification": "tests.aircraft.test_aero_qualification",
+  "tests.test_cem_aero_section_qualification": "tests.aircraft.test_aero_section_qualification",
+  "backend.tests.test_cem_aero_section_qualification": "tests.aircraft.test_aero_section_qualification",
+  "tests.test_cem_aircraft_families": "tests.aircraft.test_aircraft_families",
+  "backend.tests.test_cem_aircraft_families": "tests.aircraft.test_aircraft_families",
+  "tests.test_cem_attachment": "tests.aircraft.test_attachment",
+  "backend.tests.test_cem_attachment": "tests.aircraft.test_attachment",
+  "tests.test_cem_comparison": "tests.aircraft.test_comparison",
+  "backend.tests.test_cem_comparison": "tests.aircraft.test_comparison",
+  "tests.test_cem_compat_e02": "tests.aircraft.test_calibration",
+  "backend.tests.test_cem_compat_e02": "tests.aircraft.test_calibration",
+  "tests.test_cem_coordinate_audit": "tests.aircraft.test_coordinate_audit",
+  "backend.tests.test_cem_coordinate_audit": "tests.aircraft.test_coordinate_audit",
+  "tests.test_cem_family_contracts": "tests.aircraft.test_family_contracts",
+  "backend.tests.test_cem_family_contracts": "tests.aircraft.test_family_contracts",
+  "tests.test_cem_family_control_response": "tests.aircraft.test_family_control_response",
+  "backend.tests.test_cem_family_control_response": "tests.aircraft.test_family_control_response",
+  "tests.test_cem_family_coordinate_polars": "tests.aircraft.test_family_coordinate_polars",
+  "backend.tests.test_cem_family_coordinate_polars": "tests.aircraft.test_family_coordinate_polars",
+  "tests.test_cem_family_coupled_aero": "tests.aircraft.test_family_coupled_aero",
+  "backend.tests.test_cem_family_coupled_aero": "tests.aircraft.test_family_coupled_aero",
+  "tests.test_cem_family_diagnostics": "tests.aircraft.test_family_diagnostics",
+  "backend.tests.test_cem_family_diagnostics": "tests.aircraft.test_family_diagnostics",
+  "tests.test_cem_family_dynamics_control": "tests.aircraft.test_family_dynamics_control",
+  "backend.tests.test_cem_family_dynamics_control": "tests.aircraft.test_family_dynamics_control",
+  "tests.test_cem_family_installed": "tests.aircraft.test_family_installed",
+  "backend.tests.test_cem_family_installed": "tests.aircraft.test_family_installed",
+  "tests.test_cem_family_native_workflow": "tests.aircraft.test_family_native_workflow",
+  "backend.tests.test_cem_family_native_workflow": "tests.aircraft.test_family_native_workflow",
+  "tests.test_cem_family_physics": "tests.aircraft.test_family_physics",
+  "backend.tests.test_cem_family_physics": "tests.aircraft.test_family_physics",
+  "tests.test_cem_family_physics_integration": "tests.aircraft.test_family_physics_integration",
+  "backend.tests.test_cem_family_physics_integration": "tests.aircraft.test_family_physics_integration",
+  "tests.test_cem_foam_core": "tests.aircraft.test_foam_core",
+  "backend.tests.test_cem_foam_core": "tests.aircraft.test_foam_core",
+  "tests.test_cem_foam_transfer": "tests.aircraft.test_foam_transfer",
+  "backend.tests.test_cem_foam_transfer": "tests.aircraft.test_foam_transfer",
+  "tests.test_cem_geometry_integrity": "tests.aircraft.test_geometry_integrity",
+  "backend.tests.test_cem_geometry_integrity": "tests.aircraft.test_geometry_integrity",
+  "tests.test_cem_mounted_wing": "tests.aircraft.test_mounted_wing",
+  "backend.tests.test_cem_mounted_wing": "tests.aircraft.test_mounted_wing",
+  "tests.test_cem_physical": "tests.aircraft.test_physical",
+  "backend.tests.test_cem_physical": "tests.aircraft.test_physical",
+  "tests.test_cem_physics_verification": "tests.aircraft.test_physics_verification",
+  "backend.tests.test_cem_physics_verification": "tests.aircraft.test_physics_verification",
+  "tests.test_cem_pipeline": "tests.aircraft.test_pipeline",
+  "backend.tests.test_cem_pipeline": "tests.aircraft.test_pipeline",
+  "tests.test_cem_requirements": "tests.aircraft.test_requirements",
+  "backend.tests.test_cem_requirements": "tests.aircraft.test_requirements",
+  "tests.test_cem_segmented": "tests.aircraft.test_segmented",
+  "backend.tests.test_cem_segmented": "tests.aircraft.test_segmented",
+  "tests.test_cem_shapes": "tests.aircraft.test_shapes",
+  "backend.tests.test_cem_shapes": "tests.aircraft.test_shapes",
+  "tests.test_cem_structural_adapter": "tests.aircraft.test_structural_adapter",
+  "backend.tests.test_cem_structural_adapter": "tests.aircraft.test_structural_adapter",
+  "tests.test_cem_structure": "tests.aircraft.test_structure",
+  "backend.tests.test_cem_structure": "tests.aircraft.test_structure"
  },
  "places": [
   [
@@ -123,6 +188,14 @@
   [
    "backend/gliders/",
    "src/uyan/gliders/"
+  ],
+  [
+   "backend/cem/",
+   "src/uyan/aircraft/"
+  ],
+  [
+   "MIRUM_WORK_DIR",
+   "UYAN_WORK_DIR"
   ]
  ],
  "copies": [
@@ -563,6 +636,260 @@
      "test_design_spec.py"
     ]
    ]
+  },
+  {
+   "from": "backend/cem",
+   "to": "src/uyan/aircraft",
+   "files": [
+    "__init__.py",
+    "core.py",
+    "evidence.py",
+    "provenance.py"
+   ]
+  },
+  {
+   "from": "backend/cem/aero",
+   "to": "src/uyan/aircraft/aero",
+   "files": [
+    "__init__.py",
+    "avl.py",
+    "body.py",
+    "contracts.py",
+    "fixtures.py",
+    "lifting.py",
+    "native.py",
+    "numerics.py",
+    "performance.py",
+    "polar_audit.py",
+    "polars.py",
+    "qualification.py",
+    "section_qualification.py",
+    "verification.py"
+   ]
+  },
+  {
+   "from": "backend/cem/data",
+   "to": "src/uyan/aircraft/data",
+   "files": [
+    "aero-conventional-reference-v1.json",
+    "aero-low-re-section-reference-v1.json",
+    "aero-t-tail-reference-v1.json",
+    "aero-v-tail-reference-v1.json",
+    "airfoil_bounds.json"
+   ]
+  },
+  {
+   "from": "backend/cem/calibration",
+   "to": "src/uyan/aircraft/calibration",
+   "files": [
+    "glider.json"
+   ]
+  },
+  {
+   "from": "backend/cem/glider",
+   "to": "src/uyan/aircraft/glider",
+   "files": [
+    "__init__.py",
+    "attachment.py",
+    "calibration.py",
+    "closure.py",
+    "comparison.py",
+    "feasibility.py",
+    "foam_core.py",
+    "foam_transfer.py",
+    "geometry.py",
+    "model.py",
+    "mounted_wing.py",
+    "physical_fixture.py",
+    "physical_loads.py",
+    "physics.py",
+    "processes.py",
+    "rechecks.py",
+    "requirements.py",
+    "segmented.py",
+    "segmented_geometry.py",
+    "service.py",
+    "shapes.py",
+    "structural_adapter.py",
+    "structure.py",
+    "uncertainty.py"
+   ]
+  },
+  {
+   "from": "backend/cem/glider/families",
+   "to": "src/uyan/aircraft/glider/families",
+   "files": [
+    "__init__.py",
+    "admission.py",
+    "canard.py",
+    "common.py",
+    "contracts.py",
+    "control_response.py",
+    "coordinate_audit.py",
+    "coordinate_polars.py",
+    "coupled_aero.py",
+    "development.py",
+    "diagnostics.py",
+    "installed.py",
+    "native_workflow.py",
+    "tailless_swept.py",
+    "tandem.py"
+   ]
+  },
+  {
+   "from": "backend/cem/glider/families/physics",
+   "to": "src/uyan/aircraft/glider/families/physics",
+   "files": [
+    "__init__.py",
+    "assessment.py",
+    "authority.py",
+    "derivatives.py",
+    "dynamics.py",
+    "envelope.py",
+    "fixtures.py",
+    "frames.py",
+    "interfaces.py",
+    "mass.py",
+    "qualification.py",
+    "stability.py",
+    "trim.py",
+    "wrench.py"
+   ]
+  },
+  {
+   "from": "backend/tests",
+   "to": "tests/aircraft",
+   "files": [
+    "conftest.py",
+    [
+     "test_cem_aero.py",
+     "test_aero.py"
+    ],
+    [
+     "test_cem_aero_numerics.py",
+     "test_aero_numerics.py"
+    ],
+    [
+     "test_cem_aero_polar_audit.py",
+     "test_aero_polar_audit.py"
+    ],
+    [
+     "test_cem_aero_qualification.py",
+     "test_aero_qualification.py"
+    ],
+    [
+     "test_cem_aero_section_qualification.py",
+     "test_aero_section_qualification.py"
+    ],
+    [
+     "test_cem_aircraft_families.py",
+     "test_aircraft_families.py"
+    ],
+    [
+     "test_cem_attachment.py",
+     "test_attachment.py"
+    ],
+    [
+     "test_cem_comparison.py",
+     "test_comparison.py"
+    ],
+    [
+     "test_cem_compat_e02.py",
+     "test_calibration.py"
+    ],
+    [
+     "test_cem_coordinate_audit.py",
+     "test_coordinate_audit.py"
+    ],
+    [
+     "test_cem_family_contracts.py",
+     "test_family_contracts.py"
+    ],
+    [
+     "test_cem_family_control_response.py",
+     "test_family_control_response.py"
+    ],
+    [
+     "test_cem_family_coordinate_polars.py",
+     "test_family_coordinate_polars.py"
+    ],
+    [
+     "test_cem_family_coupled_aero.py",
+     "test_family_coupled_aero.py"
+    ],
+    [
+     "test_cem_family_diagnostics.py",
+     "test_family_diagnostics.py"
+    ],
+    [
+     "test_cem_family_dynamics_control.py",
+     "test_family_dynamics_control.py"
+    ],
+    [
+     "test_cem_family_installed.py",
+     "test_family_installed.py"
+    ],
+    [
+     "test_cem_family_native_workflow.py",
+     "test_family_native_workflow.py"
+    ],
+    [
+     "test_cem_family_physics.py",
+     "test_family_physics.py"
+    ],
+    [
+     "test_cem_family_physics_integration.py",
+     "test_family_physics_integration.py"
+    ],
+    [
+     "test_cem_foam_core.py",
+     "test_foam_core.py"
+    ],
+    [
+     "test_cem_foam_transfer.py",
+     "test_foam_transfer.py"
+    ],
+    [
+     "test_cem_geometry_integrity.py",
+     "test_geometry_integrity.py"
+    ],
+    [
+     "test_cem_mounted_wing.py",
+     "test_mounted_wing.py"
+    ],
+    [
+     "test_cem_physical.py",
+     "test_physical.py"
+    ],
+    [
+     "test_cem_physics_verification.py",
+     "test_physics_verification.py"
+    ],
+    [
+     "test_cem_pipeline.py",
+     "test_pipeline.py"
+    ],
+    [
+     "test_cem_requirements.py",
+     "test_requirements.py"
+    ],
+    [
+     "test_cem_segmented.py",
+     "test_segmented.py"
+    ],
+    [
+     "test_cem_shapes.py",
+     "test_shapes.py"
+    ],
+    [
+     "test_cem_structural_adapter.py",
+     "test_structural_adapter.py"
+    ],
+    [
+     "test_cem_structure.py",
+     "test_structure.py"
+    ]
+   ]
   }
  ],
  "changes": {
@@ -612,7 +939,7 @@
    "why": "Only the strict model that it needs, in place of a module of the glider.",
    "swap": [
     [
-     "from cem.core import StrictModel\nfrom uyan.beams import thermal\n",
+     "from uyan.aircraft.core import StrictModel\nfrom uyan.beams import thermal\n",
      "from . import thermal\n"
     ],
     [
@@ -1509,6 +1836,262 @@
     [
      "from uyan.gliders.preview import preview, metadata\nfrom uyan.gliders import api\n",
      ""
+    ]
+   ]
+  },
+  "src/uyan/aircraft/__init__.py": {
+   "why": "Uyan calls it what it is about.",
+   "swap": [
+    [
+     "\"\"\"Computational engineering models. No provider calls in the physics pipeline.\"\"\"",
+     "\"\"\"Small aircraft: their air by two methods, their structure, how they are built, and how they fly.\"\"\""
+    ]
+   ]
+  },
+  "src/uyan/aircraft/core.py": {
+   "why": "The stages that make a design are in Mirum.",
+   "drop": [
+    "CEM"
+   ],
+   "swap": [
+    [
+     "\"\"\"Domain-independent identity and stage contracts.\"\"\"",
+     "\"\"\"What an input is called by its contents.\"\"\""
+    ],
+    [
+     "from typing import Protocol\n\n",
+     "\n"
+    ]
+   ]
+  },
+  "src/uyan/aircraft/provenance.py": {
+   "why": "The files that take part have other names here.",
+   "swap": [
+    [
+     "    paths = list((root / 'cem').rglob('*.py'))\n    paths += list((root / 'cem/data').glob('*.json'))\n",
+     "    paths = list((root / 'aircraft').rglob('*.py'))\n    paths += list((root / 'aircraft/data').glob('*.json'))\n"
+    ],
+    [
+     "('spec.py', 'search.py', 'design_spec.py')]\n",
+     "('spec.py', 'limits.py', 'design_spec.py')]\n    paths += [root / 'air' / name for name in ('airfoil.py', 'avl.py', 'lifting_line.py')]\n"
+    ],
+    [
+     "    hashes = {str(p.relative_to(root)):",
+     "    hashes = {p.relative_to(root).as_posix():"
+    ],
+    [
+     "from importlib.util import find_spec\n",
+     ""
+    ]
+   ],
+   "cut": [
+    [
+     "    # The compose layout mounts analysis at",
+     "    runtime = {key: version(key)"
+    ]
+   ]
+  },
+  "src/uyan/aircraft/evidence.py": {
+   "why": "Designs are searched for in Mirum, and so are the archives of a search checked there.",
+   "cut": [
+    [
+     "    if payload['kind'] == 'discovery':\n",
+     "    if (report.get('accepted_for_manufacture') is not False or"
+    ]
+   ],
+   "swap": [
+    [
+     "\"\"\"Parent-side bounded report and artifact validation. Missing evidence is a failure.\"\"\"",
+     "\"\"\"Checks a report against its files. Missing evidence is a failure.\"\"\""
+    ]
+   ]
+  },
+  "src/uyan/aircraft/glider/service.py": {
+   "why": "Designs are searched for in Mirum; here one is built up and tested.",
+   "drop": [
+    "run_discovery",
+    "SizedDesign",
+    "GeometryBundle",
+    "GliderCEM"
+   ],
+   "swap": [
+    [
+     "\"\"\"CEM stages and revision-bound reports; unqualified output is never accepted.\"\"\"\nfrom dataclasses import dataclass\nimport os\nfrom pathlib import Path\nimport tempfile\nimport zipfile\n\nfrom uyan.aircraft import VERSION\n",
+     "\"\"\"Builds one design, measures it and reports; unqualified output is never accepted.\"\"\"\nimport zipfile\n\n"
+    ],
+    [
+     "from .discovery import discover\n",
+     ""
+    ]
+   ]
+  },
+  "src/uyan/aircraft/glider/calibration.py": {
+   "why": "There is no work folder of a server here.",
+   "swap": [
+    [
+     "Path(os.environ.get('UYAN_WORK_DIR', '/tmp/mirum/work')) / 'cem/calibration'",
+     "Path(os.environ.get('UYAN_WORK_DIR', 'uyan-results')) / 'calibration'"
+    ]
+   ]
+  },
+  "src/uyan/aircraft/glider/rechecks.py": {
+   "why": "The programs are named by Uyan's own variables.",
+   "all": [
+    [
+     "f'MIRUM_{name.upper()}_BIN'",
+     "f'UYAN_{name.upper()}_BIN'"
+    ]
+   ]
+  },
+  "src/uyan/aircraft/aero/native.py": {
+   "why": "The programs are named by Uyan's own variables.",
+   "all": [
+    [
+     "f'MIRUM_{name.upper()}_BIN'",
+     "f'UYAN_{name.upper()}_BIN'"
+    ]
+   ]
+  },
+  "src/uyan/aircraft/glider/families/physics/interfaces.py": {
+   "why": "A module is named as it is here.",
+   "swap": [
+    [
+     "``cem.aero.body``",
+     "``uyan.aircraft.aero.body``"
+    ]
+   ]
+  },
+  "tests/aircraft/conftest.py": {
+   "why": "Only what the tests with the real XFOIL need.",
+   "cut": [
+    [
+     "try:\n    from tests import hypothesis_profiles\n",
+     "ELF_MAGIC = b"
+    ]
+   ],
+   "swap": [
+    [
+     "\"\"\"Shared fixtures for the CEM native-tool tests, and the Hypothesis profiles for property tests.\"\"\"",
+     "\"\"\"What the tests with the real XFOIL share.\"\"\""
+    ],
+    [
+     "    The offline CI image points UYAN_XFOIL_BIN at tests/air/mock_xfoil, a\n    Python script emulating a NACA 0012 polar. It resolves successfully but\n",
+     "    tests/air/mock_xfoil, a Python script emulating a NACA 0012 polar, resolves but\n"
+    ],
+    [
+     "a script cannot satisfy. Build: python scripts/cem/build_native_aero.py",
+     "a script cannot satisfy. Build: python tools/native/build.py"
+    ],
+    [
+     "    # Imported here, not at module level: this conftest also loads for suites\n    # (e.g. the regen browser job) whose environment has no aerosandbox.\n",
+     ""
+    ],
+    [
+     "'(scripts/cem/build_native_aero.py)'",
+     "'(tools/native/build.py)'"
+    ]
+   ]
+  },
+  "tests/aircraft/test_calibration.py": {
+   "why": "The web API and the search are tested in Mirum.",
+   "drop": [
+    "flight_test",
+    "test_flight_test_saves_new_calibration_version",
+    "test_flight_test_requires_matching_screened_design",
+    "test_flight_test_requires_still_air_drop",
+    "test_discovery_reports_unsupported_family_and_searches_supported_family"
+   ],
+   "swap": [
+    [
+     "import math\nimport re\nfrom types import SimpleNamespace\n\nimport pytest\nfrom fastapi.testclient import TestClient\n\nfrom tests.test_cem_api import app_for\nfrom uyan.aircraft.glider import calibration, discovery\nfrom uyan.aircraft.glider.requirements import GliderMissionRequirements\n",
+     "from uyan.aircraft.glider import calibration\n"
+    ]
+   ]
+  },
+  "tests/aircraft/test_requirements.py": {
+   "why": "Turning words into a mission, and the search, are tested in Mirum.",
+   "drop": [
+    "test_protocol_sizing_cannot_bypass_the_compute_budget",
+    "test_ambiguous_units_missing_launch_and_mode_require_clarification"
+   ],
+   "swap": [
+    [
+     "from uyan.aircraft.extraction import clarifications\n",
+     ""
+    ]
+   ]
+  },
+  "tests/aircraft/test_aircraft_families.py": {
+   "why": "The web API is tested in Mirum.",
+   "drop": [
+    "test_api_metadata_exposes_separate_prototype_capabilities"
+   ]
+  },
+  "tests/aircraft/test_shapes.py": {
+   "why": "The search is tested in Mirum.",
+   "drop": [
+    "test_discovery_explores_shapes_within_budget_and_binds_archive_revisions"
+   ]
+  },
+  "tests/aircraft/test_comparison.py": {
+   "why": "A module that is named in a text has another name here.",
+   "swap": [
+    [
+     "__import__('cem.glider.shapes'",
+     "__import__('uyan.aircraft.glider.shapes'"
+    ]
+   ]
+  },
+  "tests/aircraft/test_family_control_response.py": {
+   "why": "The package is in another folder here.",
+   "swap": [
+    [
+     "parents[1]\n",
+     "parents[2] / 'src'\n"
+    ],
+    [
+     "'cem.glider.families.native_workflow'",
+     "'uyan.aircraft.glider.families.native_workflow'"
+    ]
+   ]
+  },
+  "tests/aircraft/test_mounted_wing.py": {
+   "why": "The package is in another folder here.",
+   "swap": [
+    [
+     "PYTHONPATH=str(root/'backend')",
+     "PYTHONPATH=str(root/'src')"
+    ],
+    [
+     "'cem.glider.mounted_wing'",
+     "'uyan.aircraft.glider.mounted_wing'"
+    ]
+   ]
+  },
+  "tests/aircraft/test_physics_verification.py": {
+   "why": "The plan it came from is in Mirum.",
+   "swap": [
+    [
+     "\nPlan: docs/plans/2026-11-16-remaining-work-plan.md, workstream CEM-V.\n",
+     ""
+    ]
+   ]
+  },
+  "tests/aircraft/test_family_physics.py": {
+   "why": "A module is named as it is here.",
+   "swap": [
+    [
+     "cem.aero.performance",
+     "uyan.aircraft.aero.performance"
+    ]
+   ]
+  },
+  "src/uyan/aircraft/glider/families/physics/stability.py": {
+   "why": "A module is named as it is here.",
+   "swap": [
+    [
+     "``gliders.model.config``",
+     "``uyan.gliders.model.config``"
     ]
    ]
   }
