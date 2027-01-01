@@ -173,3 +173,20 @@ def other_cars(get):
 def real_cars(get):
     published = get('cars.published')
     return [published.compare(real) for real in published.CARS]
+
+
+# ------------------------------------------------------------------ CO2 cars
+
+@case('co2:the cars that Mirum found, and each with wider wheels')
+def co2_cars(get):
+    from dataclasses import replace
+    known, standing = get('dragsters.race.cars'), get('dragsters.race.score').standing
+    score, spread = get('dragsters.race.score'), get('dragsters.race.spread')
+    out = []
+    for season in known.SEASONS:
+        plain = known.load(season)
+        for car in (plain, replace(plain, rear=replace(plain.rear, width=plain.rear.width + 2))):
+            found = score.score(car, solved=known.solved(car))
+            run = score.as_runner(car, found['aero'])
+            out.append([found, standing(car), car.judge(), spread.races(run, rough=found['rough']['drag_area'], calm=found['calm']['drag_area'], days=60)])
+    return out
