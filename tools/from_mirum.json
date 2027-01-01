@@ -1,0 +1,202 @@
+{
+ "repository": "https://github.com/Azrkiel/Mirum",
+ "commit": "d623590afaaf62959c6d76dc1427c75d6292f5b1",
+ "packages": {
+  "engineering.plate_fea": "uyan.beams.plate_fea",
+  "engineering.plate_reference": "uyan.beams.plate_reference",
+  "engineering.plate_spec": "uyan.beams.plate_spec",
+  "engineering.plate_verify": "uyan.beams.plate_verify",
+  "engineering.beam_fea": "uyan.beams.beam_fea",
+  "vendor.mirum_kernel.structural": "uyan.beams.structural",
+  "vendor.mirum_kernel": "uyan.beams"
+ },
+ "places": [],
+ "copies": [
+  {
+   "from": "backend/vendor/mirum_kernel",
+   "to": "src/uyan/beams",
+   "files": [
+    "beam_fea.py",
+    "structural.py",
+    "thermal.py"
+   ]
+  },
+  {
+   "from": "backend/engineering",
+   "to": "src/uyan/beams",
+   "files": [
+    "plate_fea.py",
+    "plate_reference.py",
+    "plate_spec.py",
+    "plate_verify.py",
+    [
+     "spec.py",
+     "beam_spec.py"
+    ],
+    [
+     "thermal_bar.py",
+     "bar_spec.py"
+    ]
+   ]
+  },
+  {
+   "from": "backend/tests",
+   "to": "tests/beams",
+   "files": [
+    [
+     "test_engineering_fea.py",
+     "test_beam.py"
+    ],
+    [
+     "test_engineering_plate_fea.py",
+     "test_plate_fea.py"
+    ],
+    [
+     "test_engineering_plate_reference.py",
+     "test_plate_reference.py"
+    ],
+    [
+     "test_engineering_plate_spec.py",
+     "test_plate_spec.py"
+    ],
+    [
+     "test_engineering_plate_benchmarks.py",
+     "test_plate_benchmarks.py"
+    ],
+    [
+     "test_engineering_plate_qualification.py",
+     "test_plate_qualification.py"
+    ]
+   ]
+  },
+  {
+   "from": "backend/tests/fixtures/engineering",
+   "to": "tests/beams",
+   "files": [
+    "plate_benchmarks-v1.json"
+   ]
+  }
+ ],
+ "changes": {
+  "src/uyan/beams/plate_verify.py": {
+   "why": "The plate is tested from its numbers; the reading of a STEP file needs a CAD kernel and stays in Mirum.",
+   "drop": [
+    "measure_step",
+    "_geometry_gate",
+    "_versions_and_hashes",
+    "verify_plate_step",
+    "select_smallest_passing",
+    "_AXIS_TOL"
+   ],
+   "swap": [
+    [
+     "from .service import EngineeringUnavailable\n",
+     "\n\nclass EngineeringUnavailable(Exception):\n    \"\"\"A result without all of its evidence.\"\"\"\n"
+    ],
+    [
+     "\"\"\"Independent STEP oracle and checked acceptance for the rectangular_plate contract.\n\nGeometry is measured from the STEP file with OCP, never from the spec. The physics\ngates (`_run_physics_gates`) are separable from the OCP measurement. A rejection\nreturns a report; missing evidence raises EngineeringUnavailable.\ncadquery/OCP are imported only inside functions.\n\"\"\"",
+     "\"\"\"Checked acceptance for the rectangular_plate contract: the physics gates of Mirum's plate.\n\nA rejection is in the report; missing evidence raises EngineeringUnavailable.\n\"\"\""
+    ],
+    [
+     "import hashlib\nfrom importlib.metadata import PackageNotFoundError, version\nimport math\nfrom pathlib import Path\nimport platform\n",
+     "import math\n"
+    ],
+    [
+     "CHECK_IDS, FAMILY, FAMILY_VERSION, GUARD_IDS, PLATE_NUMERICAL_V1, PlateBrief, PlateSpec,\n    evaluate_static_guards, specification_digest,",
+     "CHECK_IDS, FAMILY, FAMILY_VERSION, GUARD_IDS, PLATE_NUMERICAL_V1, PlateSpec, specification_digest,"
+    ]
+   ]
+  },
+  "src/uyan/beams/beam_spec.py": {
+   "why": "Writes no CAD script and names no files of Mirum.",
+   "drop": [
+    "verifier_sources",
+    "build_source"
+   ],
+   "swap": [
+    [
+     "from pathlib import Path\n",
+     ""
+    ]
+   ]
+  },
+  "src/uyan/beams/bar_spec.py": {
+   "why": "Only the strict model that it needs, in place of a module of the glider.",
+   "swap": [
+    [
+     "from cem.core import StrictModel\nfrom uyan.beams import thermal\n",
+     "from . import thermal\n"
+    ],
+    [
+     "from pydantic import StringConstraints, model_validator\n",
+     "from pydantic import BaseModel, ConfigDict, StringConstraints, model_validator\n"
+    ],
+    [
+     "class ThermalBarSpec(StrictModel):\n",
+     "class ThermalBarSpec(BaseModel):\n    model_config = ConfigDict(extra='forbid', strict=True, frozen=True, allow_inf_nan=False)\n\n"
+    ]
+   ]
+  },
+  "tests/beams/test_beam.py": {
+   "why": "Names a module in a text.",
+   "swap": [
+    [
+     "find_spec('engineering.beam_fea')",
+     "find_spec('uyan.beams.beam_fea')"
+    ]
+   ]
+  },
+  "tests/beams/test_plate_fea.py": {
+   "why": "Names modules in a text.",
+   "swap": [
+    [
+     "        \"sys.path.insert(0, 'backend')\\n\"\n        \"import engineering.plate_fea\\n\"",
+     "        \"import uyan.beams.plate_fea\\n\""
+    ],
+    [
+     "m == 'engineering.plate_reference'",
+     "m == 'uyan.beams.plate_reference'"
+    ]
+   ]
+  },
+  "tests/beams/test_plate_reference.py": {
+   "why": "Names modules in a text.",
+   "swap": [
+    [
+     "import sys; sys.path.insert(0, 'backend'); \"\n        \"import engineering.plate_reference; ",
+     "import sys; \"\n        \"import uyan.beams.plate_reference; "
+    ],
+    [
+     "'engineering.plate_fea' not in",
+     "'uyan.beams.plate_fea' not in"
+    ]
+   ]
+  },
+  "tests/beams/test_plate_spec.py": {
+   "why": "Names modules in a text.",
+   "swap": [
+    [
+     "import sys; sys.path.insert(0, 'backend'); import engineering.plate_spec; ",
+     "import sys; import uyan.beams.plate_spec; "
+    ]
+   ]
+  },
+  "tests/beams/test_plate_benchmarks.py": {
+   "why": "Names modules in a text, and its table lies beside it.",
+   "swap": [
+    [
+     "\"fixtures/engineering/plate_benchmarks-v1.json\"",
+     "\"plate_benchmarks-v1.json\""
+    ],
+    [
+     "sys.path.insert(0, 'backend')\nimport engineering.plate_spec, engineering.plate_fea, engineering.plate_reference",
+     "import uyan.beams.plate_spec, uyan.beams.plate_fea, uyan.beams.plate_reference"
+    ]
+   ]
+  },
+  "tests/beams/test_plate_qualification.py": {
+   "why": "The rest tests how Mirum builds and packs a plate.",
+   "until": "import asyncio\n"
+  }
+ }
+}

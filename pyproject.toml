@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "uyan"
+description = "The test bench for what Mirum designs: engines, cars and aircraft, simulated before anybody builds them."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.14"
+dynamic = ["version"]
+# The versions that Mirum pins, so that both give the same numbers.
+dependencies = [
+  "numpy==2.2.6",
+  "pydantic==2.9.2",
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.3.3", "hypothesis==6.168.5"]
+
+[project.urls]
+Source = "https://github.com/Azrkiel/Uyan"
+
+[project.scripts]
+uyan = "uyan.cli:main"
+
+[tool.hatch.version]
+path = "src/uyan/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/uyan"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+# Mistakes that break code when it runs, as in Mirum.
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
