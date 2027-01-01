@@ -11,18 +11,18 @@ from uyan.aircraft.aero.polars import query,script
 from uyan.aircraft.aero.qualification import reference_inputs
 from uyan.aircraft.aero.polar_audit import run_section_audit,validate_section_audit
 from uyan.aircraft.core import canonical_json
+from tests.aircraft.double import double
 
 
 @pytest.mark.parametrize('nonfinite',[False,True])
 def test_native_polar_gaps_and_nonfinite_output_have_distinct_evidence(tmp_path,monkeypatch,nonfinite):
-    tool=tmp_path/'xfoil-double'
     row='0 nan .01 0 0\n' if nonfinite else ''
     source='''import pathlib,sys
 text=sys.stdin.read().splitlines()
 output=text[text.index('PACC')+1]
 pathlib.Path(output).write_text(%r)
 ''' % ('alpha CL CD CDp Cm\n------\n-1 -.1 .01 0 0\n'+row+'1 .1 .01 0 0\n')
-    tool.write_text('#!'+sys.executable+'\n'+source);tool.chmod(0o755)
+    tool=double(tmp_path/'xfoil-double',source)
     monkeypatch.setenv('UYAN_XFOIL_BIN',str(tool))
     binding=reference_inputs()[1].binding
     with pytest.raises(NativeFailure) as caught:

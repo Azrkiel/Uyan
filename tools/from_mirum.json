@@ -1944,11 +1944,17 @@
    ]
   },
   "src/uyan/aircraft/aero/native.py": {
-   "why": "The programs are named by Uyan's own variables.",
+   "why": "The programs are named by Uyan's own variables, and on Windows a program needs to know where Windows is.",
    "all": [
     [
      "f'MIRUM_{name.upper()}_BIN'",
      "f'UYAN_{name.upper()}_BIN'"
+    ]
+   ],
+   "swap": [
+    [
+     "'LC_ALL')",
+     "'LC_ALL','SYSTEMROOT')"
     ]
    ]
   },
@@ -2034,11 +2040,27 @@
    ]
   },
   "tests/aircraft/test_comparison.py": {
-   "why": "A module that is named in a text has another name here.",
+   "why": "A module that is named in a text has another name here, and the programs that stand in for XFOIL and AVL start on Windows too.",
    "swap": [
     [
      "__import__('cem.glider.shapes'",
      "__import__('uyan.aircraft.glider.shapes'"
+    ],
+    [
+     "    import sys\n    xfoil = tmp_path/'xfoil-double'\n",
+     "    from tests.aircraft.double import double\n"
+    ],
+    [
+     "    xfoil.write_text('#!'+sys.executable+'\\n'+source.split('\\n', 1)[1])\n    xfoil.chmod(0o755)\n    avl = tmp_path/'avl-double'\n    avl.write_text('#!'+sys.executable+'''\\nimport sys, pathlib\n",
+     "    xfoil = double(tmp_path/'xfoil-double', source.split('\\n', 1)[1])\n    avl = double(tmp_path/'avl-double', '''import sys, pathlib\n"
+    ],
+    [
+     "    avl.chmod(0o755)\n",
+     ""
+    ],
+    [
+     "    import subprocess\n    import sys\n    from uyan.aircraft.glider import rechecks\n    tool = tmp_path/'sleep-solver'\n    tool.write_text('#!'+sys.executable+'\\nimport time\\ntime.sleep(10)\\n')\n    tool.chmod(0o755)\n",
+     "    import subprocess\n    from tests.aircraft.double import double\n    from uyan.aircraft.glider import rechecks\n    tool = double(tmp_path/'sleep-solver', 'import time\\ntime.sleep(10)\\n')\n"
     ]
    ]
   },
@@ -2101,6 +2123,48 @@
     [
      "    export.export_templates(gl, str(directory))\n",
      "    if segmented.enabled(gl):\n        return dict(output_id=output_id"
+    ]
+   ]
+  },
+  "tests/aircraft/test_aero_polar_audit.py": {
+   "why": "The programs that stand in for XFOIL and AVL start on Windows too.",
+   "swap": [
+    [
+     "    tool=tmp_path/'xfoil-double'\n",
+     ""
+    ],
+    [
+     "    tool.write_text('#!'+sys.executable+'\\n'+source);tool.chmod(0o755)\n",
+     "    tool=double(tmp_path/'xfoil-double',source)\n"
+    ],
+    [
+     "from uyan.aircraft.core import canonical_json\n",
+     "from uyan.aircraft.core import canonical_json\nfrom tests.aircraft.double import double\n"
+    ]
+   ]
+  },
+  "tests/aircraft/test_aero.py": {
+   "why": "The programs that stand in for XFOIL and AVL start on Windows too, which has no signals and starts them more slowly.",
+   "swap": [
+    [
+     "    import sys\n    from uyan.aircraft.aero.native import run,NativeFailure\n    tool=tmp_path/'xfoil-crash'\n    tool.write_text('#!'+sys.executable+'\\nimport os, signal\\nos.kill(os.getpid(), signal.SIGFPE)\\n')\n    tool.chmod(0o755);monkeypatch",
+     "    import os\n    from tests.aircraft.double import double\n    from uyan.aircraft.aero.native import run,NativeFailure\n    tool=double(tmp_path/'xfoil-crash','import os, signal\\nos.kill(os.getpid(), signal.SIGFPE)\\n')\n    monkeypatch"
+    ],
+    [
+     "=='runtime_sigfpe'",
+     "==('runtime_sigfpe' if os.name=='posix' else 'runtime_failure')"
+    ],
+    [
+     "    import sys\n    from uyan.aircraft.aero import native\n    tool=tmp_path/'environment-check'\n    tool.write_text('#!'+sys.executable+'''\\nimport os,time\n",
+     "    import os\n    from tests.aircraft.double import double\n    from uyan.aircraft.aero import native\n    tool=double(tmp_path/'environment-check','''import os,time\n"
+    ],
+    [
+     "    tool.chmod(0o755);monkeypatch.setenv('UYAN_AVL_BIN'",
+     "    monkeypatch.setenv('UYAN_AVL_BIN'"
+    ],
+    [
+     "'TIMEOUT_S',.1)",
+     "'TIMEOUT_S',.1 if os.name=='posix' else 3.)"
     ]
    ]
   }

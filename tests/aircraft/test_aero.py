@@ -136,15 +136,15 @@ def test_fixed_hardware_equilibrium_closes_inclined_glide_forces():
 
 
 def test_native_sigfpe_is_runtime_failure_and_keeps_input_log(tmp_path,monkeypatch):
-    import sys
+    import os
+    from tests.aircraft.double import double
     from uyan.aircraft.aero.native import run,NativeFailure
-    tool=tmp_path/'xfoil-crash'
-    tool.write_text('#!'+sys.executable+'\nimport os, signal\nos.kill(os.getpid(), signal.SIGFPE)\n')
-    tool.chmod(0o755);monkeypatch.setenv('UYAN_XFOIL_BIN',str(tool))
+    tool=double(tmp_path/'xfoil-crash','import os, signal\nos.kill(os.getpid(), signal.SIGFPE)\n')
+    monkeypatch.setenv('UYAN_XFOIL_BIN',str(tool))
     with pytest.raises(NativeFailure) as caught:
         run('xfoil','NACA 2412\n',tmp_path/'run','case',('polar.out',))
     evidence=caught.value.evidence
-    assert evidence['state']=='runtime_sigfpe'
+    assert evidence['state']==('runtime_sigfpe' if os.name=='posix' else 'runtime_failure')
     assert {a['file'] for a in evidence['artifacts']}=={'case.in','case.log'}
     assert len(evidence['executable_sha256'])==64
 
@@ -160,16 +160,16 @@ def test_independent_admission_rescreens_mass_constraints():
 
 
 def test_native_timeout_and_provider_environment_are_bounded(tmp_path,monkeypatch):
-    import sys
+    import os
+    from tests.aircraft.double import double
     from uyan.aircraft.aero import native
-    tool=tmp_path/'environment-check'
-    tool.write_text('#!'+sys.executable+'''\nimport os,time
+    tool=double(tmp_path/'environment-check','''import os,time
 assert 'GEMINI_API_KEY_HEAVY' not in os.environ
 print('no provider credential',flush=True)
 time.sleep(5)
 ''')
-    tool.chmod(0o755);monkeypatch.setenv('UYAN_AVL_BIN',str(tool))
-    monkeypatch.setenv('GEMINI_API_KEY_HEAVY','test-value');monkeypatch.setattr(native,'TIMEOUT_S',.1)
+    monkeypatch.setenv('UYAN_AVL_BIN',str(tool))
+    monkeypatch.setenv('GEMINI_API_KEY_HEAVY','test-value');monkeypatch.setattr(native,'TIMEOUT_S',.1 if os.name=='posix' else 3.)
     with pytest.raises(native.NativeFailure) as caught: native.run('avl','',tmp_path/'run','case')
     assert caught.value.evidence['state']=='timeout'
     assert 'no provider credential' in (tmp_path/'run/case.log').read_text()

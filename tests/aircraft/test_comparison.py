@@ -163,18 +163,14 @@ def test_avl_missing_or_bad_derivatives_fail_closed(tmp_path, mode):
 def solver_doubles(tmp_path, monkeypatch):
     """Actual subprocess test doubles; never qualification evidence."""
     from pathlib import Path
-    import sys
-    xfoil = tmp_path/'xfoil-double'
+    from tests.aircraft.double import double
     source = (Path(__file__).resolve().parents[2]/'tests/air/mock_xfoil.py').read_text()
-    xfoil.write_text('#!'+sys.executable+'\n'+source.split('\n', 1)[1])
-    xfoil.chmod(0o755)
-    avl = tmp_path/'avl-double'
-    avl.write_text('#!'+sys.executable+'''\nimport sys, pathlib
+    xfoil = double(tmp_path/'xfoil-double', source.split('\n', 1)[1])
+    avl = double(tmp_path/'avl-double', '''import sys, pathlib
 s=sys.stdin.read()
 name=next(x.split()[1] for x in s.splitlines() if x.startswith('ST '))
 pathlib.Path(name).write_text('CLtot = 0.6 CDind = 0.02 Cmtot = 0 e = 0.8 CLa = 5 Cma = -0.5 CYb = -0.4 Clb = -0.1 Cnb = 0.1 CYp = 0 Clp = -0.5 Cnp = -0.02 CYr = 0.2 Clr = 0.1 Cnr = -0.2 Cmq = -4')
 ''')
-    avl.chmod(0o755)
     monkeypatch.setenv('UYAN_XFOIL_BIN', str(xfoil))
     monkeypatch.setenv('UYAN_AVL_BIN', str(avl))
     return xfoil, avl
@@ -216,11 +212,9 @@ def test_missing_xfoil_angles_are_rejected(tmp_path):
 
 def test_native_process_timeout_is_bounded(tmp_path, monkeypatch):
     import subprocess
-    import sys
+    from tests.aircraft.double import double
     from uyan.aircraft.glider import rechecks
-    tool = tmp_path/'sleep-solver'
-    tool.write_text('#!'+sys.executable+'\nimport time\ntime.sleep(10)\n')
-    tool.chmod(0o755)
+    tool = double(tmp_path/'sleep-solver', 'import time\ntime.sleep(10)\n')
     monkeypatch.setenv('UYAN_AVL_BIN', str(tool))
     monkeypatch.setattr(rechecks, 'TIMEOUT_S', .05)
     with pytest.raises(subprocess.TimeoutExpired):

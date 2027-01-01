@@ -44,7 +44,7 @@ def run(name, script, folder, stem, outputs=()):
     inp.write_text(script)
     for output in outputs:
         (folder/output).unlink(missing_ok=True)
-    env = {k: os.environ[k] for k in ('PATH','LD_LIBRARY_PATH','LANG','LC_ALL') if k in os.environ}
+    env = {k: os.environ[k] for k in ('PATH','LD_LIBRARY_PATH','LANG','LC_ALL','SYSTEMROOT') if k in os.environ}
     env.update(OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
     state, code = 'completed', None
     with log.open('w') as stream:
