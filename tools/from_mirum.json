@@ -17,7 +17,10 @@
   "backend.smooth": "uyan.air",
   "analysis": "uyan.air",
   "analysis.tests": "tests.air",
-  "backend.tests.hypothesis_profiles": "tests.hypothesis_profiles"
+  "backend.tests.hypothesis_profiles": "tests.hypothesis_profiles",
+  "cars": "uyan.cars",
+  "backend.cars": "uyan.cars",
+  "tests.made_engines": "tests.cars.made_engines"
  },
  "places": [
   [
@@ -83,6 +86,26 @@
   [
    "run from T2CIII root or analysis/",
    "run from anywhere"
+  ],
+  [
+   "backend/cars/",
+   "src/uyan/cars/"
+  ],
+  [
+   "backend/tests/test_cars_",
+   "tests/cars/test_"
+  ],
+  [
+   "python -m cars.",
+   "python -m uyan.cars."
+  ],
+  [
+   "`mirum car`",
+   "`uyan test`"
+  ],
+  [
+   "backend/dragsters",
+   "src/uyan/dragsters"
   ]
  ],
  "copies": [
@@ -351,6 +374,83 @@
     "test_structure_acceptance.py",
     "test_structure_validation.py",
     "test_structures.py"
+   ]
+  },
+  {
+   "from": "backend/cars",
+   "to": "src/uyan/cars",
+   "files": [
+    "air.py",
+    "car.py",
+    "carbon.py",
+    "crash.py",
+    "deliver.py",
+    "electric.py",
+    "flex.py",
+    "flow.py",
+    "judge.py",
+    "learned.py",
+    "motor.py",
+    "prove.py",
+    "published.py",
+    "road.py",
+    "shape.py",
+    "shells.py",
+    "strength.py",
+    "suspension.py",
+    "tyres.py",
+    "valleys.py",
+    "wires.py",
+    "fitted.json"
+   ]
+  },
+  {
+   "from": "backend/tests",
+   "to": "tests/cars",
+   "files": [
+    "made_engines.py",
+    [
+     "test_cars_choices.py",
+     "test_choices.py"
+    ],
+    [
+     "test_cars_crash.py",
+     "test_crash.py"
+    ],
+    [
+     "test_cars_flex.py",
+     "test_flex.py"
+    ],
+    [
+     "test_cars_hybrid.py",
+     "test_hybrid.py"
+    ],
+    [
+     "test_cars_road.py",
+     "test_road.py"
+    ],
+    [
+     "test_cars_shape.py",
+     "test_shape.py"
+    ],
+    [
+     "test_cars_structure.py",
+     "test_structure.py"
+    ],
+    [
+     "test_cars_search.py",
+     "test_proof.py"
+    ]
+   ]
+  },
+  {
+   "from": "docs/cars",
+   "to": "docs/cars",
+   "files": [
+    "checked.md",
+    "crash.md",
+    "sources.md",
+    "wind.md"
    ]
   },
   {
@@ -940,6 +1040,164 @@
     [
      "from pathlib import Path\n",
      ""
+    ]
+   ]
+  },
+  "src/uyan/cars/motor.py": {
+   "why": "Engines are grown in Mirum.",
+   "drop": [
+    "SIZES",
+    "ROOM",
+    "EFFORT",
+    "MISSED",
+    "grow"
+   ],
+   "swap": [
+    [
+     "No engine lies here ready-made. A search grows its own (``grow``), somebody brings an ``engine.json``, or a saved car holds the numbers of its engine.",
+     "No engine lies here ready-made. Somebody brings an ``engine.json``, or a saved car holds the numbers of its engine."
+    ]
+   ]
+  },
+  "src/uyan/cars/deliver.py": {
+   "why": "Parts are drawn in Mirum, so they need no groups and no colours here. Names the command of Uyan.",
+   "drop": [
+    "GROUPS",
+    "COLORS",
+    "group"
+   ],
+   "swap": [
+    [
+     "'made_by': 'mirum car'",
+     "'made_by': 'uyan test'"
+    ],
+    [
+     "for mirum circuit",
+     "for uyan test"
+    ],
+    [
+     "scorecard, tables of parts, speeds, wires and suspension, and every part as a solid.\"\"\"",
+     "scorecard, and tables of parts, speeds, wires and suspension.\"\"\""
+    ],
+    [
+     "\"\"\"Every file but the solids and the view, as (name, what it is).\"\"\"",
+     "\"\"\"Every file, as (name, what it is).\"\"\""
+    ]
+   ]
+  },
+  "src/uyan/cars/learned.py": {
+   "why": "The cars that it learned from were grown and solved in Mirum.",
+   "swap": [
+    [
+     "``tools/fit_air.py``\nmakes ``fitted.json``; the solutions themselves are in there, so that the fit can be done again.",
+     "``fitted.json``\nwas made in Mirum; the solutions themselves are in there, so that the fit can be done again."
+    ]
+   ]
+  },
+  "src/uyan/cars/wires.py": {
+   "why": "Names the circuit engine of Uyan.",
+   "all": [
+    [
+     "mirum_terminal.circuits",
+     "uyan.circuits"
+    ]
+   ],
+   "swap": [
+    [
+     "for Mirum's circuit engine (``mirum circuit``)",
+     "for the circuit engine (``uyan test wiring.cir``)"
+    ]
+   ]
+  },
+  "src/uyan/cars/flow.py": {
+   "why": "Names the module of Uyan.",
+   "all": [
+    [
+     "``smooth.rans``",
+     "``uyan.air.rans``"
+    ]
+   ]
+  },
+  "tests/cars/test_choices.py": {
+   "why": "How parts are drawn and listed is tested in Mirum.",
+   "drop": [
+    "test_the_list_of_parts_names_what_a_tube_is_made_of_and_weighs_no_full_bar",
+    "test_wide_brake_ducts_are_two_pipes_with_the_same_air"
+   ]
+  },
+  "tests/cars/test_hybrid.py": {
+   "why": "How cars grow is tested in Mirum.",
+   "drop": [
+    "test_a_small_search_for_a_hybrid_ends_with_one",
+    "test_what_changes_under_a_solved_skin_leaves_the_skin_alone"
+   ],
+   "swap": [
+    [
+     "from uyan.cars import electric, motor, road, search",
+     "from uyan.cars import electric, motor, road"
+    ]
+   ]
+  },
+  "tests/cars/test_structure.py": {
+   "why": "How engines are grown for a car and how a wheel is drawn is tested in Mirum.",
+   "drop": [
+    "test_an_engine_for_a_search_is_the_best_that_keeps_its_limits",
+    "test_brake_disc_and_upright_share_even_a_narrow_wheel"
+   ]
+  },
+  "tests/cars/test_proof.py": {
+   "why": "How cars grow is tested in Mirum.",
+   "drop": [
+    "Here",
+    "ENGINES",
+    "CUBE",
+    "test_every_random_plan_and_every_child_of_it_keeps_to_the_brief",
+    "test_a_search_with_engines_that_are_all_too_weak_says_so",
+    "test_a_small_search_makes_cars_better",
+    "test_a_finalist_is_corrected_by_what_the_3d_air_says",
+    "test_what_is_set_under_a_finished_skin_leaves_the_skin_alone",
+    "test_tuning_never_makes_a_solved_car_worse",
+    "test_a_part_that_does_not_help_is_taken_away",
+    "test_finite_elements_decide_on_the_carbon_of_the_tub"
+   ],
+   "swap": [
+    [
+     "\"\"\"How whole cars grow, what a car is judged by, and how it is proved.\"\"\"",
+     "\"\"\"What a car is judged by, and how it is proved.\"\"\""
+    ],
+    [
+     "from uyan.cars import deliver, prove, search\n",
+     "from uyan.cars import deliver, prove\n"
+    ],
+    [
+     "from hypothesis import given, settings\nfrom hypothesis import strategies as st\nfrom tests.hypothesis_profiles import examples\n",
+     ""
+    ],
+    [
+     "import LAYOUTS, made, plan",
+     "import plan"
+    ]
+   ]
+  },
+  "docs/cars/crash.md": {
+   "why": "Mirum grows cars, Uyan tests them.",
+   "all": [
+    [
+     "what Mirum installs",
+     "what Uyan installs"
+    ]
+   ]
+  },
+  "docs/cars/wind.md": {
+   "why": "Mirum grows cars, Uyan tests them.",
+   "all": [
+    [
+     "what Mirum installs",
+     "what Uyan installs"
+    ],
+    [
+     "Mirum's own finite elements",
+     "Uyan's own finite elements"
     ]
    ]
   },

@@ -142,3 +142,34 @@ def spars(get):
     box = {'chord_root_m': 1.79, 'thickness_to_chord': 0.12, 'cap_area_m2': 9e-4, 'spar_web_thickness_m': 8e-4, 'n_spars': 2}
     return [s.analyze_wing_structure({'mtow_kg': kg, 'cruise_alt_m': high, 'cruise_speed_ms': fast, 'category': kind}, {'area_m2': 14.4, 'span_m': 10.7}, box, material=metal)
             for kg, high, fast, kind, metal in product((700.0, 1900.0), (0.0, 3000.0, 12500.0), (45.0, 110.0), ('normal', 'acrobatic'), ('AL2024-T3', 'TI-6AL-4V'))]
+
+
+# ------------------------------------------------------------------ cars
+
+def _plain_car() -> dict:
+    import json
+    return json.loads((EXAMPLES / 'cars/plain/car.json').read_text(encoding='utf-8'))
+
+
+@case('cars:the plain example, with everything it is asked')
+def plain_car(get):
+    proof = get('cars.prove').prove(_plain_car())
+    car = proof.pop('car')
+    return [{k: v for k, v in proof.items() if k != 'solved'}, [vars(p) for p in car.parts], car.at, car.wiring['rows']]
+
+
+@case('cars:other places, seats, tyres and a hybrid with open pipes')
+def other_cars(get):
+    car, judge = get('cars.car'), get('cars.judge')
+    data = _plain_car()
+    out = []
+    for more in ({'place': 'front', 'seats': 'side', 'fan': False}, {'place': 'rear', 'seats': 'line', 'tyres': 'slick'}, {'place': 'both', 'drive': 'all', 'carbon': True}, {'place': 'pair', 'seats': 'side'}, {'hybrid': True, 'motors': 'both', 'pack': 'knees', 'straight': True}):
+        built = car.read({**data, 'plan': {**data['plan'], **more}})
+        out.append([built.mass, judge.judge(built)])
+    return out
+
+
+@case('cars:real cars beside what is published')
+def real_cars(get):
+    published = get('cars.published')
+    return [published.compare(real) for real in published.CARS]
