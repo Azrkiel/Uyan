@@ -132,7 +132,8 @@ def test_what_it_saves_and_what_mirum_saves_are_known_again(built, tmp_path):
 def test_one_straight_rod_under_raised_wings_is_refused():
     plain = changed(BUILD, requirements={**BUILD['requirements'], 'construction': 'screening_oml', 'minimum_performance': 5000.0})
     report = benches.build(plain, None, quiet)
-    assert failed(report) == ['Its spar lies inside the wing', 'Distance reaches what was asked']
+    # built this way it weighs something else than the glider that the file was trimmed for, so it also flies differently
+    assert failed(report) == ['It flies with the weight and balance of its parts', 'Its spar lies inside the wing', 'Distance reaches what was asked']
 
 
 def test_a_glider_that_breaks_a_limit_is_not_built(tmp_path):
