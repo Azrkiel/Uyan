@@ -29,6 +29,7 @@ uyan compare                      # the simulators beside what was measured or p
 | Test | What it finds out |
 |---|---|
 | [`engine`](docs/engines/engine.md) | What a car engine gives, weighs and burns, how long it lasts, and whether it stands its pressure, heat, oil film, twisting and ringing |
+| [`car`](docs/cars/car.md) | How fast a whole car is, round a track and in a straight line, what it weighs, and whether its tub, crash tubes, wishbones, panels, brakes, cooling and wiring stand that |
 | [`body`](docs/air.md) | How much air drags on a smooth body near a moving track, and presses it down |
 | [`airfoil`](docs/air.md) | How much an aerofoil lifts and drags at every angle, and where the air lets go of it, with XFOIL |
 | [`wing`](docs/air.md) | Whether a wing holds its weight, what that costs, and whether its spar stands the strongest gust and turn |
