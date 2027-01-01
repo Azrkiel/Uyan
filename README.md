@@ -29,6 +29,9 @@ uyan compare                      # the simulators beside what was measured or p
 | Test | What it finds out |
 |---|---|
 | [`engine`](docs/engines/engine.md) | What a car engine gives, weighs and burns, how long it lasts, and whether it stands its pressure, heat, oil film, twisting and ringing |
+| [`body`](docs/air.md) | How much air drags on a smooth body near a moving track, and presses it down |
+| [`airfoil`](docs/air.md) | How much an aerofoil lifts and drags at every angle, and where the air lets go of it, with XFOIL |
+| [`wing`](docs/air.md) | Whether a wing holds its weight, what that costs, and whether its spar stands the strongest gust and turn |
 | `beam` | How far a cantilever bends under a force at its end, and its stress at the clamp |
 | `plate` | How far a flat plate bends under pressure, and its greatest stress |
 | [`circuit`](docs/circuits.md) | The voltages, currents and power in a circuit from KiCad or a SPICE deck, at rest, over time and over frequency |

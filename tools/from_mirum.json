@@ -12,7 +12,12 @@
   "mirum_terminal.circuits": "uyan.circuits",
   "hypothesis_profiles": "tests.hypothesis_profiles",
   "engines": "uyan.engines",
-  "backend.engines": "uyan.engines"
+  "backend.engines": "uyan.engines",
+  "smooth": "uyan.air",
+  "backend.smooth": "uyan.air",
+  "analysis": "uyan.air",
+  "analysis.tests": "tests.air",
+  "backend.tests.hypothesis_profiles": "tests.hypothesis_profiles"
  },
  "places": [
   [
@@ -42,6 +47,42 @@
   [
    "mirum_terminal/tests/test_engines.py",
    "tests/engines/test_bench.py"
+  ],
+  [
+   "analysis/tests/",
+   "tests/air/"
+  ],
+  [
+   "``analysis/",
+   "``src/uyan/air/"
+  ],
+  [
+   "`backend/smooth/`",
+   "`src/uyan/air/`"
+  ],
+  [
+   "backend/smooth/",
+   "src/uyan/air/"
+  ],
+  [
+   "backend/tests/test_smooth_body.py",
+   "tests/air/test_body.py"
+  ],
+  [
+   "MIRUM_XFOIL_BIN",
+   "UYAN_XFOIL_BIN"
+  ],
+  [
+   "MIRUM_AVL_BIN",
+   "UYAN_AVL_BIN"
+  ],
+  [
+   "    cd T2CIII\n",
+   ""
+  ],
+  [
+   "run from T2CIII root or analysis/",
+   "run from anywhere"
   ]
  ],
  "copies": [
@@ -265,6 +306,65 @@
    "to": "examples/engines",
    "files": [
     "evolved/engine.json"
+   ]
+  },
+  {
+   "from": "backend/smooth",
+   "to": "src/uyan/air",
+   "files": [
+    "law.py",
+    "panels.py",
+    "rans.py"
+   ]
+  },
+  {
+   "from": "analysis",
+   "to": "src/uyan/air",
+   "files": [
+    "airfoil.py",
+    "avl.py",
+    "child_env.py",
+    "lifting_line.py",
+    "structures.py"
+   ]
+  },
+  {
+   "from": "backend/tests",
+   "to": "tests/air",
+   "files": [
+    [
+     "test_smooth_body.py",
+     "test_body.py"
+    ]
+   ]
+  },
+  {
+   "from": "analysis/tests",
+   "to": "tests/air",
+   "files": [
+    "mock_avl.py",
+    "mock_xfoil.py",
+    "test_airfoil.py",
+    "test_avl.py",
+    "test_child_env.py",
+    "test_lifting_line.py",
+    "test_structure_acceptance.py",
+    "test_structure_validation.py",
+    "test_structures.py"
+   ]
+  },
+  {
+   "from": "scripts/cem",
+   "to": "tools/native",
+   "files": [
+    [
+     "build_native_aero.py",
+     "build.py"
+    ],
+    [
+     "native/xfoil-headless.patch",
+     "xfoil-headless.patch"
+    ]
    ]
   }
  ],
@@ -609,6 +709,254 @@
     [
      "from uyan.engines import engine, evolve, prove, scene, search, waves",
      "from uyan.engines import engine, evolve, prove, scene"
+    ]
+   ]
+  },
+  "src/uyan/air/airfoil.py": {
+   "why": "The shape comes from a code or from points, not from a CAD file, and XFOIL is the one that is installed. A stand-in for it in Python runs on Windows too, as AVL's does.",
+   "drop": [
+    "slice_step_to_dat",
+    "analyze_wing_step"
+   ],
+   "swap": [
+    [
+     "analysis/airfoil.py — Airfoil geometry extraction + XFOIL aerodynamic analysis",
+     "src/uyan/air/airfoil.py — Airfoil geometry + XFOIL aerodynamic analysis"
+    ],
+    [
+     "  1. STEP → .dat   (P1-02)\n     OCC BRepAlgoAPI_Section slices a T2CIII wing STEP file at mid-span,\n     extracts the airfoil cross-section, normalises it, and writes an\n     XFOIL-compatible Selig .dat coordinate file.\n",
+     "  1. Points or NACA code → .dat   (P1-02)\n     Normalises the points of a cross-section, or works them out from a NACA\n     code, and writes an XFOIL-compatible Selig .dat coordinate file.\n"
+    ],
+    [
+     "Axis convention (matches T2CIII Domain D):",
+     "Axis convention:"
+    ],
+    [
+     "\"mirum.analysis.airfoil\"",
+     "\"uyan.air.airfoil\""
+    ],
+    [
+     "from uyan.air.child_env import child_env\n",
+     "from uyan.air.avl import _as_argv\nfrom uyan.air.child_env import child_env\n"
+    ],
+    [
+     "                [bin_path],\n",
+     "                _as_argv(bin_path),\n"
+    ],
+    [
+     "or run bin/install_xfoil_windows.ps1.\"",
+     "or install XFOIL on PATH.\""
+    ],
+    [
+     "    Priority: override arg → UYAN_XFOIL_BIN env var → repo-local\n    bin/xfoil.exe on Windows → 'xfoil' on PATH (Linux/macOS).\n",
+     "    Priority: override arg → UYAN_XFOIL_BIN env var → 'xfoil' on PATH.\n"
+    ],
+    [
+     "    if os.name == \"nt\":\n        # analysis/airfoil.py → <repo>/bin/xfoil.exe (matches install_xfoil_windows.ps1)\n        return str(Path(__file__).resolve().parent.parent / \"bin\" / \"xfoil.exe\")\n\n",
+     ""
+    ],
+    [
+     "# ---------------------------------------------------------------------------\n# P1-02  STEP → .dat  (OCC BRepAlgoAPI_Section)\n# ---------------------------------------------------------------------------\n",
+     "# ---------------------------------------------------------------------------\n# P1-02  points → .dat\n# ---------------------------------------------------------------------------\n"
+    ]
+   ]
+  },
+  "src/uyan/air/avl.py": {
+   "why": "AVL is the one that is installed. A wing of more than six ribs gets more vortices along its span: the real AVL refuses it otherwise.",
+   "swap": [
+    [
+     "analysis/avl.py — AVL",
+     "src/uyan/air/avl.py — AVL"
+    ],
+    [
+     "UYAN_AVL_BIN →\n    ``bin/avl.exe`` on Windows / ``avl`` on PATH)",
+     "UYAN_AVL_BIN →\n    ``avl`` on PATH)"
+    ],
+    [
+     "\"mirum.analysis.avl\"",
+     "\"uyan.air.avl\""
+    ],
+    [
+     "mirum-case",
+     "uyan-case"
+    ],
+    [
+     "``UYAN_AVL_BIN`` env var → repo-local\n    ``bin/avl.exe`` on Windows → ``avl`` on PATH (Linux/macOS).",
+     "``UYAN_AVL_BIN`` env var → ``avl`` on PATH."
+    ],
+    [
+     "    if os.name == \"nt\":\n        # analysis/avl.py → <repo>/bin/avl.exe\n        return str(Path(__file__).resolve().parent.parent / \"bin\" / \"avl.exe\")\n\n",
+     ""
+    ],
+    [
+     "    lines.append(\"10   1.0   20   1.0          | Nchord Cspace Nspan Sspace\")\n",
+     "    lines.append(f\"10   1.0   {max(20, 4 * (len(sections) - 1))}   1.0          | Nchord Cspace Nspan Sspace\")\n"
+    ]
+   ]
+  },
+  "src/uyan/air/structures.py": {
+   "why": "Names the files of Uyan.",
+   "swap": [
+    [
+     "analysis/structures.py — Wing",
+     "src/uyan/air/structures.py — Wing"
+    ]
+   ]
+  },
+  "src/uyan/air/lifting_line.py": {
+   "why": "Names the files of Uyan.",
+   "swap": [
+    [
+     "analysis/lifting_line.py — Prandtl",
+     "src/uyan/air/lifting_line.py — Prandtl"
+    ]
+   ]
+  },
+  "tests/air/test_body.py": {
+   "why": "How a body becomes a solid is tested in Mirum.",
+   "drop": [
+    "test_the_skin_is_one_solid_with_the_law_s_size_volume_and_sections",
+    "test_the_two_halves_meet_without_a_crease_or_a_step_in_curvature"
+   ],
+   "until": "# ------------------------------------------------------------------ the held loft",
+   "swap": [
+    [
+     "\"\"\"Smooth bodies: the law between sections, the CAD skin through it, and the air estimate against known answers.\"\"\"",
+     "\"\"\"Smooth bodies: the law between sections, and the air estimate against known answers.\"\"\""
+    ]
+   ]
+  },
+  "tests/air/test_airfoil.py": {
+   "why": "Runs the installed XFOIL, and a stand-in with its numbers where there is none.",
+   "swap": [
+    [
+     "# ---------------------------------------------------------------------------\n# Path setup so module imports work when run from anywhere\n# ---------------------------------------------------------------------------\n_HERE = Path(__file__).resolve().parent          # tests/air/\n_ANALYSIS = _HERE.parent                          # analysis/\n_ROOT = _ANALYSIS.parent                          # T2CIII/\nsys.path.insert(0, str(_ROOT))\nsys.path.insert(0, str(_ANALYSIS))\n",
+     "_HERE = Path(__file__).resolve().parent\n"
+    ],
+    [
+     "import sys\n",
+     "import shutil\n"
+    ],
+    [
+     "\n    candidates = [\n        os.environ.get(\"UYAN_XFOIL_BIN\", \"\"),\n        r\"C:\\Users\\Kevin\\Developments\\T2CIII\\bin\\xfoil.exe\",\n        \"xfoil\",\n    ]\n    for candidate in candidates:",
+     "\n    for candidate in (_XFOIL,):"
+    ],
+    [
+     "                [candidate],\n",
+     "                _as_argv(candidate),\n"
+    ],
+    [
+     "def _xfoil_available() -> bool:",
+     "_XFOIL = os.environ.get(\"UYAN_XFOIL_BIN\") or shutil.which(\"xfoil\") or str(_HERE / \"mock_xfoil.py\")\n\n\ndef _xfoil_available() -> bool:"
+    ],
+    [
+     "    _abs_if_path,\n    _parse",
+     "    _abs_if_path,\n    _as_argv,\n    _parse"
+    ],
+    [
+     "            timeout_s=60,\n",
+     "            timeout_s=60,\n            xfoil_bin=_XFOIL,\n"
+    ],
+    [
+     "        print(\"  ↳ Run bin/install_xfoil_windows.ps1 to install XFOIL.\")\n",
+     ""
+    ]
+   ]
+  },
+  "tests/air/test_avl.py": {
+   "why": "Names the files of Uyan.",
+   "swap": [
+    [
+     "# ---------------------------------------------------------------------------\n# Path setup\n# ---------------------------------------------------------------------------\n_HERE = Path(__file__).resolve().parent          # tests/air/\n_ANALYSIS = _HERE.parent                          # analysis/\n_ROOT = _ANALYSIS.parent                          # T2CIII/\nsys.path.insert(0, str(_ROOT))\nsys.path.insert(0, str(_ANALYSIS))\n",
+     "_HERE = Path(__file__).resolve().parent\n"
+    ],
+    [
+     "(analysis/avl.py)",
+     "(src/uyan/air/avl.py)"
+    ],
+    [
+     "# On POSIX/CI the executable shim ``mock_avl`` (shebang) is preferred; on\n# Windows a shebang script cannot be exec'd directly, so point at the ``.py``\n# module — run_avl_analysis runs a ``.py`` binary via sys.executable (see\n# avl._as_argv).  Both routes exercise the same subprocess code path.\nif os.name == \"nt\":\n    _MOCK_AVL = str(_HERE / \"mock_avl.py\")\nelse:\n    _MOCK_AVL = str(_HERE / \"mock_avl\")\n",
+     "# run_avl_analysis runs a ``.py`` binary via sys.executable (see avl._as_argv).\n_MOCK_AVL = str(_HERE / \"mock_avl.py\")\n"
+    ],
+    [
+     "            # nt → bin/avl.exe ; posix → 'avl'\n            self.assertTrue(got.endswith(\"avl.exe\") or got == \"avl\")\n",
+     "            self.assertEqual(got, \"avl\")\n"
+    ],
+    [
+     "    _ST = (_HERE.parent / \"tests\" / \"_fixture.st\")\n\n",
+     ""
+    ]
+   ]
+  },
+  "tests/air/test_child_env.py": {
+   "why": "Uyan draws no plots, so two calls are left.",
+   "swap": [
+    [
+     "ANALYSIS = Path(__file__).resolve().parents[1]",
+     "AIR = Path(__file__).resolve().parents[2] / \"src/uyan/air\""
+    ],
+    [
+     "(ANALYSIS / name)",
+     "(AIR / name)"
+    ],
+    [
+     "\"avl.py\", \"plots.py\")",
+     "\"avl.py\")"
+    ],
+    [
+     "len(calls) == 3",
+     "len(calls) == 2"
+    ]
+   ]
+  },
+  "tests/air/test_lifting_line.py": {
+   "why": "Needs no paths of its own.",
+   "swap": [
+    [
+     "# ---------------------------------------------------------------------------\n# Path setup so module imports work when run from anywhere\n# ---------------------------------------------------------------------------\n_HERE = Path(__file__).resolve().parent          # tests/air/\n_ANALYSIS = _HERE.parent                          # analysis/\n_ROOT = _ANALYSIS.parent                          # T2CIII/\nsys.path.insert(0, str(_ROOT))\nsys.path.insert(0, str(_ANALYSIS))\n\n",
+     ""
+    ],
+    [
+     "import sys\n",
+     ""
+    ],
+    [
+     "from pathlib import Path\n",
+     ""
+    ]
+   ]
+  },
+  "tests/air/test_structures.py": {
+   "why": "Needs no paths of its own.",
+   "swap": [
+    [
+     "# ---------------------------------------------------------------------------\n# Path setup so imports work from T2CIII root or analysis/\n# ---------------------------------------------------------------------------\n_HERE = Path(__file__).resolve().parent          # tests/air/\n_ANALYSIS = _HERE.parent                          # analysis/\n_ROOT = _ANALYSIS.parent                          # T2CIII/\nsys.path.insert(0, str(_ROOT))\nsys.path.insert(0, str(_ANALYSIS))\n\n",
+     ""
+    ],
+    [
+     "import sys\n",
+     ""
+    ],
+    [
+     "from pathlib import Path\n",
+     ""
+    ]
+   ]
+  },
+  "tools/native/build.py": {
+   "why": "Lies beside its patch, and names the variables of Uyan.",
+   "swap": [
+    [
+     "scripts/cem/build_native_aero.py",
+     "tools/native/build.py"
+    ],
+    [
+     "parent/'native/xfoil-headless.patch'",
+     "parent/'xfoil-headless.patch'"
+    ],
+    [
+     "print(f'MIRUM_{name.upper()}_BIN={path}')",
+     "print(f'UYAN_{name.upper()}_BIN={path}')"
     ]
    ]
   }
